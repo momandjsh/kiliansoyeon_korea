@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <style>
+    <style>
     :root {
       --primary-color: #5c3a21;
       --accent-color: #c47b4b;
@@ -28,10 +28,8 @@
 
     body {
       font-family: 'Noto Sans KR', sans-serif;
-      background-color: #dfd4c5;
+      background-color: var(--bg-cream); /* 바깥 배경도 같은 크림색으로 통일 */
       color: var(--text-dark);
-      display: flex;
-      justify-content: center;
       min-height: 100vh;
       margin: 0;
     }
@@ -40,19 +38,28 @@
       font-family: 'Gowun Batang', 'Noto Sans KR', serif;
     }
 
+    /* 👇 [여기 교체] 모바일에서는 꽉 차고, 컴퓨터에서는 화면에 맞게 넓어지는 반응형 설정 */
     .app-container {
       width: 100%;
-      max-width: 430px;
+      max-width: 100%; /* 핸드폰에서는 좌우 여백 없이 화면에 꽉 참 */
       background: var(--bg-cream);
       position: relative;
-      box-shadow: 0 0 24px rgba(0,0,0,0.15);
       min-height: 100vh;
       padding-bottom: 40px;
+      margin: 0 auto;
     }
 
-    @media (min-width: 600px) {
-      body { padding: 20px 0; }
-      .app-container { border-radius: 16px; overflow: hidden; }
+    @media (min-width: 768px) {
+      .app-container {
+        max-width: 1040px; /* 컴퓨터/태블릿에서는 넓고 시원하게 꽉 차도록 확장 */
+        padding: 0 24px 60px;
+      }
+
+      /* PC 화면에서 카드들을 2열로 나란히 배치 (선택 사항) */
+      .app-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
     }
 
     /* 상단 네비게이션 (청첩장 돌아가기 + 언어 전환) */
