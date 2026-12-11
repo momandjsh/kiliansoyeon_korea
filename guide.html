@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
+  <style>
     :root {
       --primary-color: #5c3a21;
       --accent-color: #c47b4b;
@@ -28,7 +28,7 @@
 
     body {
       font-family: 'Noto Sans KR', sans-serif;
-      background-color: var(--bg-cream); /* 바깥 배경도 같은 크림색으로 통일 */
+      background-color: var(--bg-cream);
       color: var(--text-dark);
       min-height: 100vh;
       margin: 0;
@@ -38,10 +38,9 @@
       font-family: 'Gowun Batang', 'Noto Sans KR', serif;
     }
 
-    /* 👇 [여기 교체] 모바일에서는 꽉 차고, 컴퓨터에서는 화면에 맞게 넓어지는 반응형 설정 */
     .app-container {
       width: 100%;
-      max-width: 100%; /* 핸드폰에서는 좌우 여백 없이 화면에 꽉 참 */
+      max-width: 100%;
       background: var(--bg-cream);
       position: relative;
       min-height: 100vh;
@@ -51,11 +50,10 @@
 
     @media (min-width: 768px) {
       .app-container {
-        max-width: 1040px; /* 컴퓨터/태블릿에서는 넓고 시원하게 꽉 차도록 확장 */
+        max-width: 1040px;
         padding: 0 24px 60px;
       }
 
-      /* PC 화면에서 카드들을 2열로 나란히 배치 (선택 사항) */
       .app-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
@@ -281,17 +279,23 @@
       color: var(--text-muted);
     }
 
-    /* 링크 버튼 */
-    .mini-link {
-      display: inline-block;
-      margin-top: 10px;
+    /* 서울 가이드 10개 탭 버튼 스타일 */
+    .seoul-tab-btn {
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--primary-color);
+      padding: 7px 12px;
+      border-radius: 20px;
       font-size: 12.5px;
       font-weight: 600;
-      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seoul-tab-btn.active {
       background: var(--primary-color);
-      padding: 6px 12px;
-      border-radius: 6px;
-      text-decoration: none;
+      color: #ffffff;
+      border-color: var(--primary-color);
     }
 
     /* 비상 연락처 박스 */
@@ -341,8 +345,7 @@
       <a href="#arrival" class="nav-pill" data-i18n="navArrival">✈️ Arrival</a>
       <a href="#apps" class="nav-pill" data-i18n="navApps">📱 Apps & Money</a>
       <a href="#stay" class="nav-pill" data-i18n="navStay">🏨 Where to Stay</a>
-      <a href="#explore" class="nav-pill" data-i18n="navExplore">🏯 Explore Seoul</a>
-      <a href="#food" class="nav-pill" data-i18n="navFood">🍜 K-Food</a>
+      <a href="#seoulExploreSection" class="nav-pill" data-i18n="navExplore">🗺️ Seoul Guide & Food</a>
       <a href="#tips" class="nav-pill" data-i18n="navTips">💡 Etiquette & SOS</a>
     </nav>
 
@@ -358,10 +361,7 @@
           <span data-i18n="entryTitle">Entry & SIM / eSIM</span>
           <span class="card-tag">Before Flight</span>
         </div>
-        <ul class="card-list" data-i18n="entryList">
-          <li>Check K-ETA / Q-Code or Arrival Card rules before departure (German/EU citizens are often exempt from K-ETA, please verify).</li>
-          <li><strong>Data:</strong> Purchase a Korea eSIM online in advance (Airalo, Holafly, KT/SKT) or pick up a SIM/Wi-Fi egg at Incheon Airport (ICN).</li>
-        </ul>
+        <ul class="card-list" data-i18n="entryList"></ul>
       </div>
 
       <div class="info-card">
@@ -369,11 +369,7 @@
           <span data-i18n="airportTitle">Incheon Airport (ICN) → Seoul / Venue</span>
           <span class="card-tag">~40-60 min</span>
         </div>
-        <ul class="card-list" data-i18n="airportList">
-          <li><strong>AREX (Airport Railroad):</strong> Direct & affordable train to Gimpo Airport Station (right next to Mayfield Hotel!) and Seoul Station.</li>
-          <li><strong>Airport Limousine Bus:</strong> Comfortable coach buses going directly to major hotel districts (Hongdae, Myeongdong, Gangnam).</li>
-          <li><strong>Taxi:</strong> Official taxis are safe and metered. Use Kakao T or Uber app.</li>
-        </ul>
+        <ul class="card-list" data-i18n="airportList"></ul>
       </div>
     </section>
 
@@ -385,9 +381,7 @@
       </div>
 
       <div class="info-card" style="background: #fdf8f2;">
-        <p class="card-text" data-i18n="mapWarning">
-          ⚠️ <strong>Important:</strong> Google Maps walking & driving navigation does <strong>not</strong> work properly in South Korea. Please download Naver Map or KakaoMap!
-        </p>
+        <p class="card-text" data-i18n="mapWarning"></p>
       </div>
 
       <div class="app-grid">
@@ -445,10 +439,7 @@
 
       <div class="info-card" style="margin-top: 14px;">
         <div class="card-title"><span data-i18n="moneyTitle">Cards, Cash & T-money</span></div>
-        <ul class="card-list" data-i18n="moneyList">
-          <li><strong>Credit/Debit Cards:</strong> Visa & Mastercard are accepted almost everywhere (even for small amounts).</li>
-          <li><strong>T-money Card:</strong> Buy this transit card at any convenience store (CU, GS25, 7-Eleven) or at the Subway station. You can top it up only with <strong>cash (KRW)</strong> at subway stations and with cash and cards at convenience stores.</li>
-        </ul>
+        <ul class="card-list" data-i18n="moneyList"></ul>
       </div>
     </section>
 
@@ -462,7 +453,6 @@
         </h2>
       </div>
 
-      <!-- 지역 1: 홍대 / 연남 -->
       <div class="info-card">
         <div class="card-title">
           <span data-i18n="stay1Title">1. Hongdae / Yeonnam-dong</span>
@@ -471,7 +461,6 @@
         <p class="card-text" data-i18n="stay1Desc"></p>
       </div>
 
-      <!-- 지역 2: 종로 / 명동 / 을지로 -->
       <div class="info-card">
         <div class="card-title">
           <span data-i18n="stay2Title">2. Jongno / Myeongdong / Euljiro</span>
@@ -480,7 +469,6 @@
         <p class="card-text" data-i18n="stay2Desc"></p>
       </div>
 
-      <!-- 지역 3: 강남 -->
       <div class="info-card">
         <div class="card-title">
           <span data-i18n="stay3Title">3. Gangnam</span>
@@ -489,7 +477,6 @@
         <p class="card-text" data-i18n="stay3Desc"></p>
       </div>
 
-      <!-- 추천 브랜드 & 모텔 주의 안내 -->
       <div class="info-card" style="background: #fdf8f2;">
         <div class="card-title">
           <span data-i18n="stayTipTitle">Recommended Brands & Booking Tips</span>
@@ -498,53 +485,40 @@
       </div>
     </section>
 
-    <!-- 4. 서울 추천 코스 -->
-    <section class="section" id="explore">
+    <!-- 4. 서울 지도 + 10개 테마 탭 섹션 (기존 Explore Seoul & K-Food 대체) -->
+    <section class="section" id="seoulExploreSection">
       <div class="section-header">
-        <span class="section-icon">🏯</span>
-        <h2 class="section-title" data-i18n="secExploreTitle">Explore Seoul</h2>
+        <span class="section-icon">🗺️</span>
+        <h2 class="section-title" data-i18n="seoulGuideTitle">Seoul Guide & Must-Try Food</h2>
       </div>
 
-      <div class="info-card">
-        <div class="card-title"><span data-i18n="exp1Title">Gyeongbokgung Palace & Bukchon</span></div>
-        <p class="card-text" data-i18n="exp1Desc">
-          The grandest royal palace in Seoul. Watch the Royal Guard Changing Ceremony and stroll through nearby Bukchon Hanok Village.
+      <!-- 서울 지도 이미지 영역 (image 폴더에 seoul-map.png 업로드 시 표시, 없으면 자동 숨김 처리) -->
+      <div id="seoulMapWrapper" style="margin-bottom: 16px; text-align: center; background: #fff; padding: 12px; border-radius: 12px; border: 1px solid var(--border-color);">
+        <img src="image/seoul-map.png" alt="Seoul Map" onerror="this.style.display='none'" style="width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto;">
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;" data-i18n="seoulMapCaption">
+          Tap a category tab below to explore spots & food in Seoul!
         </p>
       </div>
 
-      <div class="info-card">
-        <div class="card-title"><span data-i18n="exp2Title">Seongsu-dong & Yeonnam-dong</span></div>
-        <p class="card-text" data-i18n="exp2Desc">
-          Trendy neighborhoods famous for aesthetic cafes, Korean designer pop-up stores, and vibrant local culture.
-        </p>
+      <!-- 10개 카테고리 탭 버튼 -->
+      <div class="seoul-tabs" id="seoulTabs" style="display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px;">
+        <button type="button" class="seoul-tab-btn active" data-tab="avoid" onclick="switchSeoulTab('avoid')" data-i18n="tabAvoid">⚠️ Place to Avoid</button>
+        <button type="button" class="seoul-tab-btn" data-tab="views" onclick="switchSeoulTab('views')" data-i18n="tabViews">🏙️ Seoul Views</button>
+        <button type="button" class="seoul-tab-btn" data-tab="culture" onclick="switchSeoulTab('culture')" data-i18n="tabCulture">🏯 Palaces & Museums</button>
+        <button type="button" class="seoul-tab-btn" data-tab="nature" onclick="switchSeoulTab('nature')" data-i18n="tabNature">🌿 Parks & Nature</button>
+        <button type="button" class="seoul-tab-btn" data-tab="locals" onclick="switchSeoulTab('locals')" data-i18n="tabLocals">🔥 Locals' Hotspots</button>
+        <button type="button" class="seoul-tab-btn" data-tab="tourists" onclick="switchSeoulTab('tourists')" data-i18n="tabTourists">📸 Tourist Spots</button>
+        <button type="button" class="seoul-tab-btn" data-tab="exciting" onclick="switchSeoulTab('exciting')" data-i18n="tabExciting">🎢 Exciting</button>
+        <button type="button" class="seoul-tab-btn" data-tab="shopping" onclick="switchSeoulTab('shopping')" data-i18n="tabShopping">🛍️ Shopping</button>
+        <button type="button" class="seoul-tab-btn" data-tab="food" onclick="switchSeoulTab('food')" data-i18n="tabFood">🍜 K-Food (€~€€€€)</button>
+        <button type="button" class="seoul-tab-btn" data-tab="party" onclick="switchSeoulTab('party')" data-i18n="tabParty">🎉 Party & Nightlife</button>
       </div>
 
-      <div class="info-card">
-        <div class="card-title"><span data-i18n="exp3Title">Namsan Seoul Tower & Cheonggyecheon</span></div>
-        <p class="card-text" data-i18n="exp3Desc">
-          Take the cable car up Namsan for a panoramic sunset/night view of Seoul, followed by an evening walk along the Cheonggyecheon stream.
-        </p>
-      </div>
+      <!-- 선택된 탭 내용 출력 카드 -->
+      <div class="info-card" id="seoulTabPanel" style="line-height: 1.75; font-size: 14px;"></div>
     </section>
 
-    <!-- 5. 음식 & 식사 팁 -->
-    <section class="section" id="food">
-      <div class="section-header">
-        <span class="section-icon">🍜</span>
-        <h2 class="section-title" data-i18n="secFoodTitle">Must-Try K-Food</h2>
-      </div>
-
-      <div class="info-card">
-        <ul class="card-list" data-i18n="foodList">
-          <li><strong>Korean BBQ (Samgyeopsal / Hanwoo):</strong> Grilled pork belly or premium Korean beef wrapped in fresh lettuce leaves with garlic & ssamjang.</li>
-          <li><strong>Chimaek (Chicken & Beer):</strong> Crispy Korean fried chicken paired with cold draft beer—a must-do evening experience!</li>
-          <li><strong>Gwangjang Market:</strong> Historic street food market famous for Bindaetteok (mung bean pancakes) and handmade knife-cut noodles.</li>
-          <li><strong>Bibimbap & Temple Food:</strong> Great options for vegetarian/vegan guests. Look for "사찰음식" (Temple Food) in Insadong.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 6. 에티켓 & 긴급 연락처 -->
+    <!-- 5. 에티켓 & 긴급 연락처 -->
     <section class="section" id="tips">
       <div class="section-header">
         <span class="section-icon">💡</span>
@@ -552,20 +526,10 @@
       </div>
 
       <div class="info-card">
-        <ul class="card-list" data-i18n="etiquetteList">
-          <li><strong>No Tipping:</strong> Tipping is not expected or practiced in restaurants, taxis, or hotels in Korea.</li>
-          <li><strong>Table Bell:</strong> Many restaurants have a small button on the table—press it to call the staff!</li>
-          <li><strong>Shoes Off:</strong> If you see a raised floor or shoe rack at the entrance (traditional restaurants/homes), take off your shoes.</li>
-          <li><strong>Voltage:</strong> 220V (Type C/F plugs)—exact same plugs as in Germany/Europe!</li>
-        </ul>
+        <ul class="card-list" data-i18n="etiquetteList"></ul>
       </div>
 
-      <div class="sos-box" data-i18n="sosBox">
-        <strong>🆘 Emergency & Help</strong><br>
-        • Police: <strong>112</strong> | Fire & Ambulance: <strong>119</strong><br>
-        • Korea Travel Helpline (EN/DE/KO): <strong>1330</strong><br>
-        • Need help? Message Kilian or Soyeon anytime on WhatsApp / KakaoTalk!
-      </div>
+      <div class="sos-box" data-i18n="sosBox"></div>
     </section>
 
     <footer class="footer">
@@ -575,6 +539,8 @@
   </div>
 
   <script>
+    let currentSeoulTab = 'avoid';
+
     const translations = {
       en: {
         backBtn: "Invitation",
@@ -583,8 +549,7 @@
         navArrival: "✈️ Arrival",
         navApps: "📱 Apps & Money",
         navStay: "🏨 Where to Stay",
-        navExplore: "🏯 Explore Seoul",
-        navFood: "🍜 K-Food",
+        navExplore: "🗺️ Seoul Guide & Food",
         navTips: "💡 Etiquette & SOS",
         secArrivalTitle: "Arrival & Airport Transfer",
         entryTitle: "Entry & SIM / eSIM",
@@ -599,8 +564,8 @@
         appPapago: "Much more accurate than Google Translate for Korean menus & signs.",
         appSubway: "Clean offline subway map & route planner for Seoul Metro.",
         moneyTitle: "Cards, Cash & T-money",
-        moneyList: "<li><strong>T-money Card:</strong> Buy this transit card at any convenience store (CU, GS25, 7-Eleven) or at the Subway station. You can top it up only with <strong>cash (KRW)</strong> at subway stations and with cash and cards at convenience stores. Enjoy <strong>free transfers</strong> within <strong>30 minutes</strong> (up to <strong>4 transfers / 5 rides total</strong>).</li><li><strong>Foreign Phone Number:</strong> Not required for a physical T-money card.</li>",
-       secStayTitle: "Where to Stay",
+        moneyList: "<li><strong>T-money Card:</strong> Buy this transit card at any convenience store (CU, GS25, 7-Eleven) or at the Subway station. You can top it up only with <strong>cash (KRW)</strong> at subway stations and with cash and cards at convenience stores.</li><li><strong>Free transfers</strong> within <strong>30 minutes</strong> (up to <strong>4 transfers / 5 rides total</strong>).</li><li><strong>Foreign Phone Number:</strong> Not required for a physical T-money card.</li>",
+        secStayTitle: "Where to Stay",
         stay1Title: "1. Hongdae / Yeonnam-dong",
         stay1Desc: "Trendy, budget-friendly area packed with cafes, restaurants, and nightlife. Direct 15-minute train ride on the AREX line to Gimpo Airport (near the venue).",
         stay2Title: "2. Jongno / Myeongdong / Euljiro",
@@ -608,16 +573,31 @@
         stay3Title: "3. Gangnam",
         stay3Desc: "Modern upscale district with wide boulevards, luxury shopping, and high-end dining (note: ~50–60 mins to the venue).",
         stayTipTitle: "Recommended Brands & Booking Tips",
-        stayTipList: "<li><strong>Reliable Hotel Brands:</strong> For clean, English-friendly stays, look for <strong>Shilla Stay</strong> (great mid-range value), <strong>Lotte Hotels / L7</strong>, or international chains like <strong>Marriott</strong>.</li><li><strong>Airbnb:</strong> Widely available and great for groups or longer stays.</li><li><strong>⚠️ Avoid 'Motels' (모텔):</strong> In Korea, places labeled \"Motel\" are typically short-stay love hotels rather than standard tourist accommodations—we recommend avoiding them.</li>",stay3Desc: "Best central base for visiting royal palaces, traditional villages, and historic markets.",
-        secExploreTitle: "Explore Seoul",
-        exp1Title: "Gyeongbokgung Palace & Bukchon",
-        exp1Desc: "The grandest royal palace in Seoul. Watch the Royal Guard Changing Ceremony and stroll through nearby Bukchon Hanok Village.",
-        exp2Title: "Seongsu-dong & Yeonnam-dong",
-        exp2Desc: "Trendy neighborhoods famous for aesthetic cafes, Korean designer pop-up stores, and vibrant local culture.",
-        exp3Title: "Namsan Seoul Tower & Cheonggyecheon",
-        exp3Desc: "Take the cable car up Namsan for a panoramic sunset/night view of Seoul, followed by an evening walk along the Cheonggyecheon stream.",
-        secFoodTitle: "Must-Try K-Food",
-        foodList: "<li><strong>Korean BBQ (Samgyeopsal / Hanwoo):</strong> Grilled pork belly or premium Korean beef wrapped in fresh lettuce leaves with garlic & ssamjang.</li><li><strong>Chimaek (Chicken & Beer):</strong> Crispy Korean fried chicken paired with cold draft beer—a must-do evening experience!</li><li><strong>Gwangjang Market:</strong> Historic street food market famous for Bindaetteok (mung bean pancakes) and handmade knife-cut noodles.</li><li><strong>Bibimbap & Temple Food:</strong> Great options for vegetarian/vegan guests. Look for \"사찰음식\" (Temple Food) in Insadong.</li>",
+        stayTipList: "<li><strong>Reliable Hotel Brands:</strong> For clean, English-friendly stays, look for <strong>Shilla Stay</strong> (great mid-range value), <strong>Lotte Hotels / L7</strong>, or international chains like <strong>Marriott</strong>.</li><li><strong>Airbnb:</strong> Widely available and great for groups or longer stays.</li><li><strong>⚠️ Avoid 'Motels' (모텔):</strong> In Korea, places labeled \"Motel\" are typically short-stay love hotels rather than standard tourist accommodations—we recommend avoiding them.</li>",
+        seoulGuideTitle: "Seoul Guide & Must-Try Food",
+        seoulMapCaption: "Tap a category tab below to explore spots & food in Seoul!",
+        tabAvoid: "⚠️ Place to Avoid",
+        tabViews: "🏙️ Seoul Views",
+        tabCulture: "🏯 Palaces & Museums",
+        tabNature: "🌿 Parks & Nature",
+        tabLocals: "🔥 Locals' Hotspots",
+        tabTourists: "📸 Tourist Spots",
+        tabExciting: "🎢 Exciting",
+        tabShopping: "🛍️ Shopping",
+        tabFood: "🍜 K-Food (€~€€€€)",
+        tabParty: "🎉 Party & Nightlife",
+        panels: {
+          avoid: "<strong>⚠️ Places We Suggest Avoiding as a Visitor</strong><br>• <strong>Around Seoul Station (late night / certain areas):</strong> Can feel crowded or chaotic late at night, so avoid walking alone late in the evening.<br>• <strong>Daerim-dong / Sillim-dong / Bucheon:</strong> Generally offer little tourist appeal for first-time visitors, with busy nightlife pockets or out-of-way transit.",
+          views: "<strong>🏙️ Best Seoul Views</strong><br>• <strong>Naksan Park:</strong> Scenic fortress wall walk overlooking the city.<br>• <strong>Bukhansan:</strong> Great mountain & skyline views if you enjoy hiking.<br>• <strong>N Seoul Tower (Namsan):</strong> Classic panoramic city and night views.<br>• <strong>Lotte World Tower (Seoul Sky):</strong> High-altitude observation deck over Seoul.",
+          culture: "<strong>🏯 Museums & Royal Palaces</strong><br>• <strong>National Museum of Korea:</strong> Spacious museum covering Korean history and art.<br>• <strong>Seodaemun Prison History Hall:</strong> Insightful modern history site.<br>• <strong>National Museum of Korean Contemporary History:</strong> Easy-to-follow modern Korean history.<br>• <strong>Leeum Museum of Art:</strong> Highlights from traditional to contemporary art.<br>• <strong>Gyeongbokgung, Changdeokgung & Deoksugung:</strong> Seoul's iconic royal palaces.",
+          nature: "<strong>🌿 Nature in the City (Parks & Mountains)</strong><br>• <strong>Seoul Forest Park:</strong> Great for strolling, picnics, and nearby cafes.<br>• <strong>Banpo Hangang Park:</strong> Relaxing riverside park along the Han River.<br>• <strong>Olympic Park:</strong> Wide green lawns and walking paths.<br>• <strong>Namsan, Bukhansan, Cheonggyesan & Namhansanseong:</strong> Options from light walks to hikes.<br>• <strong>Haneul Park:</strong> Wide-open scenery and walking trails.<br>• <strong>Ttukseom Hangang Park:</strong> Popular riverside park to unwind.",
+          locals: "<strong>🔥 Trendy Spots Loved by Locals</strong><br>• <strong>Seongsu Station Area:</strong> Trendy neighborhood packed with cafes, concept stores, and pop-ups.<br>• <strong>Mangwon Market:</strong> Lively local market vibe and snacks.<br>• <strong>Ikseon-dong:</strong> Hanok alleyways with cafes and eateries.<br>• <strong>Pangyo:</strong> Modern district with clean dining and cafe spots.<br>• <strong>Dongmyo:</strong> Unique flea/vintage market atmosphere.<br>• <strong>Yongnidan-gil:</strong> Popular street of independent restaurants and cafes.<br>• <strong>Haebangchon:</strong> Hillside views with lively bars, cafes, and eateries.<br>• <strong>Euljiro Pojangmacha:</strong> Casual evening street-tent vibe favored by locals.<br>• <strong>Daehak-ro (Hyehwa):</strong> Lively theater, youth culture, and dining district.",
+          tourists: "<strong>📸 Popular Tourist Spots</strong><br>📢 <em>Notice: There are very many foreign tourists here, so expect heavy crowds!</em><br>• Myeongdong, Gwangjang Market, Hongdae, Gangnam Station, Seongsu, COEX, Bukchon Hanok Village, Itaewon",
+          exciting: "<strong>🎢 Exciting & Fun</strong><br>• <strong>Lotte World & Everland:</strong> Major theme parks with rides and parades.<br>• <strong>Korean Folk Village (Yongin):</strong> Traditional village experiences and performances.<br>• <strong>Seoul Land:</strong> Fun amusement park option.<br>• <strong>Donuimun Museum Village & Bukchon Hanok Village:</strong> Historic streets and traditional hanok atmosphere.",
+          shopping: "<strong>🛍️ Where to Shop</strong><br>• <strong>The Hyundai Seoul, Lotte World Mall/Dept. Store, Starfield & COEX:</strong> Large indoor shopping & dining hubs.<br>• <strong>Olive Young:</strong> Go-to shop for K-beauty and skincare.<br>• <strong>Daiso:</strong> Budget-friendly everyday & travel items.<br>• <strong>Namdaemun Market:</strong> Bustling traditional market for goods and souvenirs.",
+          food: "<strong>🍜 Must-Try K-Food (€ ~ €€€€)</strong><br>• <strong>€€€€:</strong> Beef BBQ (Galbi)<br>• <strong>€€€ ~ €€€€:</strong> Raw fish (Hoe)<br>• <strong>€€ ~ €€€:</strong> Pork BBQ (Samgyeopsal / Moksal), Bossam (boiled pork wraps)<br>• <strong>€€:</strong> Galbi-jjim (braised beef short ribs), Jjimdak (braised chicken), Korean/American-style pizza, Yukgaejang (€~€€)<br>• <strong>€:</strong> Bunsik (Tteokbokki, Sundae, fish cake/Odeng, fried snacks, Kimbap), Naengmyeon (cold noodles—usually found at BBQ restaurants), Bibimbap, Gukbap (Seolleongtang, pork soup, hangover soup, bean sprout soup), everyday meals (Kimchi-jjigae, spicy pork/Jeyuk-bokkeum, Doenjang-jjigae, Bulgogi, Ssam-bap, grilled fish set), Korean-Chinese, street food (hot dogs, Hotteok, Bungeoppang, Dakgangjeong, tornado potato, Tteok-kkochi, egg bread, Takoyaki <em>*Japanese snack*</em>, So-tteok so-tteok, waffles, Tanghulu), Patbingsu, Korean fried chicken, Bonjuk (recommended gentle porridge if you feel sick), convenience stores, Kimchi fried rice, Janchi-guksu",
+          party: "<strong>🎉 Where to Party & Nightlife</strong><br>• <strong>Hongdae:</strong> Youthful clubs, live music bars, and energetic street performances.<br>• <strong>Gangnam:</strong> Upscale lounges, clubs, and late-night dining.<br>• <strong>Itaewon:</strong> International bars, rooftop pubs, and diverse nightlife.<br>• <strong>Konkuk University (Kondae):</strong> Lively university nightlife street full of pubs and pochas."
+        },
         secTipsTitle: "Good to Know & SOS",
         etiquetteList: "<li><strong>No Tipping:</strong> Tipping is not expected or practiced in restaurants, taxis, or hotels in Korea.</li><li><strong>Table Bell:</strong> Many restaurants have a small button on the table—press it to call the staff!</li><li><strong>Shoes Off:</strong> If you see a raised floor or shoe rack at the entrance (traditional restaurants/homes), take off your shoes.</li><li><strong>Voltage:</strong> 220V (Type C/F plugs)—exact same plugs as in Germany/Europe!</li>",
         sosBox: "<strong>🆘 Emergency & Help</strong><br>• Police: <strong>112</strong> | Fire & Ambulance: <strong>119</strong><br>• Korea Travel Helpline (EN/KO): <strong>1330</strong><br>• Need help? Message Kilian or Soyeon anytime on WhatsApp / KakaoTalk (Soyeon ID: momandjsh)!"
@@ -629,14 +609,13 @@
         navArrival: "✈️ Anreise",
         navApps: "📱 Apps & Geld",
         navStay: "🏨 Unterkünfte",
-        navExplore: "🏯 Seoul entdecken",
-        navFood: "🍜 K-Food",
+        navExplore: "🗺️ Seoul Guide & Essen",
         navTips: "💡 Tipps & SOS",
         secArrivalTitle: "Anreise & Flughafentransfer",
         entryTitle: "Einreise & SIM / eSIM",
         entryList: "<li><strong>K-ETA prüfen!!</strong> Das ist Koreas elektronische Reisegenehmigung (e-Visum). Der Antrag muss mindestens 3 Tage vor Ankunft gestellt werden (deutsche/EU-Bürger sind derzeit meist befreit, bitte vor Abflug kurz prüfen).</li><li><strong>Offizielle Website & App:</strong> <a href='https://www.k-eta.go.kr/portal/newapply/index.do' target='_blank' rel='noopener noreferrer' style='color: #5c3a21; font-weight: bold; text-decoration: underline;'>K-ETA Portal</a> | <a href='https://apps.apple.com/app/k-eta/id1566075582' target='_blank' rel='noopener noreferrer' style='color: #5c3a21; font-weight: bold; text-decoration: underline;'>📱 iPhone App</a> | <a href='https://play.google.com/store/apps/details?id=kr.go.keta' target='_blank' rel='noopener noreferrer' style='color: #5c3a21; font-weight: bold; text-decoration: underline;'>🤖 Android / Galaxy App</a></li><li><strong>Internet (SIM / eSIM):</strong> Besorgt euch vorab online eine Korea-eSIM (z. B. Airalo, Holafly) oder holt euch eine SIM-Karte direkt am Flughafen Incheon (ICN).</li>",
         airportTitle: "Flughafen Incheon (ICN) → Seoul / Hochzeitslocation",
-        airportList: "<li><strong>AREX (Flughafenzug/UBahn):</strong> Schneller & günstiger Zug, der direkt an der Gimpo Airport Station (direkt beim Mayfield Hotel!) und am Hauptbahnhof Seoul hält.</li><li><strong>Airport Limousine Bus:</strong> Bequeme Reisebusse direkt zu den wichtigsten Hotelvierteln (Hongdae, Myeongdong, Gangnam).</li><li><strong>Taxi:</strong> Offizielle Taxis sind sicher und fahren mit Taxameter. Nutzt am besten Uber oder Kakao T.</li>",
+        airportList: "<li><strong>AREX (Flughafenzug/U-Bahn):</strong> Schneller & günstiger Zug, der direkt an der Gimpo Airport Station (direkt beim Mayfield Hotel!) und am Hauptbahnhof Seoul hält.</li><li><strong>Airport Limousine Bus:</strong> Bequeme Reisebusse direkt zu den wichtigsten Hotelvierteln (Hongdae, Myeongdong, Gangnam).</li><li><strong>Taxi:</strong> Offizielle Taxis sind sicher und fahren mit Taxameter. Nutzt am besten Uber oder Kakao T.</li>",
         secAppsTitle: "Wichtige Apps & Bezahlen",
         mapWarning: "⚠️ <strong>Wichtig:</strong> Google Maps funktioniert in Südkorea für Fußgänger- und Autorouten <strong>nicht</strong> zuverlässig. Bitte ladet euch vorab <strong>Naver Map</strong> oder <strong>KakaoMap</strong> herunter!",
         appNaver: "Beste Navigations-App für Fußwege, U-Bahn und Busse (auf Englisch verfügbar).",
@@ -645,7 +624,8 @@
         appPapago: "Deutlich genauer als Google Translate für koreanische Speisekarten & Schilder.",
         appSubway: "Übersichtlicher Offline-U-Bahn-Plan & Routenplaner für Seoul.",
         moneyTitle: "Kreditkarte, Bargeld & T-money",
-        moneyList: "<li><strong>T-money-Karte:</strong> Diese ÖPNV-Karte gibt es in jedem Convenience Store (CU, GS25, 7-Eleven) oder an der U-Bahn-Station. Aufladen lässt sie sich an U-Bahn-Stationen nur mit <strong>Bargeld (KRW)</strong> und in Convenience Stores mit Bargeld sowie Karte. Umstiege innerhalb von <strong>30 Minuten sind kostenlos</strong> (bis zu <strong>4 Umstiege / insgesamt 5 Fahrten</strong>).</li><li><strong>Ausländische Nummer:</strong> Für eine physische T-money-Karte ist keine koreanische Telefonnummer nötig.</li>",secStayTitle: "Unterkünfte & Viertel",
+        moneyList: "<li><strong>T-money-Karte:</strong> Diese ÖPNV-Karte gibt es in jedem Convenience Store (CU, GS25, 7-Eleven) oder an der U-Bahn-Station. Aufladen lässt sie sich an U-Bahn-Stationen nur mit <strong>Bargeld (KRW)</strong> und in Convenience Stores mit Bargeld sowie Karte.</li><li>Umstiege innerhalb von <strong>30 Minuten sind kostenlos</strong> (bis zu <strong>4 Umstiege / insgesamt 5 Fahrten</strong>).</li><li><strong>Ausländische Nummer:</strong> Für eine physische T-money-Karte ist keine koreanische Telefonnummer nötig.</li>",
+        secStayTitle: "Unterkünfte & Viertel",
         stay1Title: "1. Hongdae / Yeonnam-dong",
         stay1Desc: "Junges, preiswertes Viertel voller Cafés, Restaurants und Shops. Direkte 15-minütige Verbindung mit dem AREX-Zug zum Flughafen Gimpo (nahe der Hochzeitslocation).",
         stay2Title: "2. Jongno / Myeongdong / Euljiro",
@@ -653,15 +633,31 @@
         stay3Title: "3. Gangnam",
         stay3Desc: "Modernes, gehobenes Viertel mit breiten Boulevards, Shopping und erstklassigen Restaurants (Hinweis: ca. 50–60 Min. Fahrzeit zur Location).",
         stayTipTitle: "Empfohlene Hotelmarken & Buchungstipps",
-        stayTipList: "<li><strong>Zuverlässige Hotelketten:</strong> Für saubere, englischsprachige Unterkünfte empfehlen wir <strong>Shilla Stay</strong> (super Preis-Leistung), <strong>Lotte Hotels / L7</strong> oder internationale Ketten wie <strong>Marriott</strong>.</li><li><strong>Airbnb:</strong> Weit verbreitet und ideal für Gruppen oder längere Aufenthalte.</li><li><strong>⚠️ 'Motels' (모텔) meiden:</strong> Unterkünfte mit der Bezeichnung „Motel“ sind in Korea in der Regel Stundenhotels (Love Hotels) und keine klassischen Reisehotels – bitte meidet diese bei der Buchung.</li>",secExploreTitle: "Seoul entdecken",
-        exp1Title: "Gyeongbokgung-Palast & Bukchon",
-        exp1Desc: "Der größte Königspalast Seouls. Schaut euch die Wachablösung an und schlendert durch das nahegelegene traditionelle Dorf Bukchon Hanok Village.",
-        exp2Title: "Seongsu-dong & Yeonnam-dong",
-        exp2Desc: "Angesagte Trendviertel mit besonderen Cafés, lokalen Design-Pop-ups und junger Kultur.",
-        exp3Title: "Namsan Seoul Tower & Cheonggyecheon",
-        exp3Desc: "Fahrt mit der Seilbahn auf den Namsan für einen Panoramablick über Seoul bei Nacht und spaziert danach entlang des Cheonggyecheon-Bachs.",
-        secFoodTitle: "Koreanisches Essen (Must-Try)",
-        foodList: "<li><strong>Korean BBQ (Samgyeopsal / Hanwoo):</strong> Gegrillter Schweinebauch oder hochwertiges koreanisches Rindfleisch, eingewickelt in Salatblätter mit Knoblauch & Ssamjang.</li><li><strong>Chimaek (Chicken & Beer):</strong> Knuspriges Korean Fried Chicken mit kaltem Bier – ein absolutes Muss am Abend!</li><li><strong>Gwangjang-Markt:</strong> Historischer Streetfood-Markt, berühmt für Bindaetteok (Mungbohnen-Pfannkuchen) und handgemachte Nudelsuppe.</li><li><strong>Bibimbap & Tempelküche:</strong> Super Optionen für Vegetarier & Veganer. Sucht in Insadong nach \"사찰음식\" (Temple Food).</li>",
+        stayTipList: "<li><strong>Zuverlässige Hotelketten:</strong> Für saubere, englischsprachige Unterkünfte empfehlen wir <strong>Shilla Stay</strong> (super Preis-Leistung), <strong>Lotte Hotels / L7</strong> oder internationale Ketten wie <strong>Marriott</strong>.</li><li><strong>Airbnb:</strong> Weit verbreitet und ideal für Gruppen oder längere Aufenthalte.</li><li><strong>⚠️ 'Motels' (모텔) meiden:</strong> Unterkünfte mit der Bezeichnung „Motel“ sind in Korea in der Regel Stundenhotels (Love Hotels) und keine klassischen Reisehotels – bitte meidet diese bei der Buchung.</li>",
+        seoulGuideTitle: "Seoul Guide & K-Food",
+        seoulMapCaption: "Tippt unten auf einen Tab, um Tipps nach Thema zu sehen!",
+        tabAvoid: "⚠️ Meiden",
+        tabViews: "🏙️ Ausblicke",
+        tabCulture: "🏯 Paläste & Museen",
+        tabNature: "🌿 Parks & Natur",
+        tabLocals: "🔥 Lokal-Tipps",
+        tabTourists: "📸 Touristen-Spots",
+        tabExciting: "🎢 Action & Spaß",
+        tabShopping: "🛍️ Shopping",
+        tabFood: "🍜 K-Food (€~€€€€)",
+        tabParty: "🎉 Party & Nightlife",
+        panels: {
+          avoid: "<strong>⚠️ Orte, die wir als Reiseziel eher meiden würden</strong><br>• <strong>Umgebung Seoul Station (spät abends / einzelne Bereiche):</strong> Kann nachts unruhig oder voll wirken – späte Spaziergänge dort am besten vermeiden.<br>• <strong>Daerim-dong / Sillim-dong / Bucheon:</strong> Für Erstbesucher wenig klassische Sehenswürdigkeiten, teils trubelige Ausgehbereiche oder längere Wege.",
+          views: "<strong>🏙️ Schöne Ausblicke über Seoul</strong><br>• <strong>Naksan Park:</strong> Spaziergang entlang der Stadtmauer mit tollem Stadtblick.<br>• <strong>Bukhansan:</strong> Ideal zum Wandern mit weitem Berg- und Stadtpanorama.<br>• <strong>N Seoul Tower (Namsan):</strong> Klassischer Aussichtspunkt für Tag und Abend.<br>• <strong>Lotte World Tower (Seoul Sky):</strong> Hochhaus-Aussichtsplattform über Seoul.",
+          culture: "<strong>🏯 Museen & Königspaläste</strong><br>• <strong>Nationalmuseum von Korea:</strong> Großes Museum zur koreanischen Geschichte und Kunst.<br>• <strong>Seodaemun Prison History Hall:</strong> Geschichtsträchtige Gedenkstätte.<br>• <strong>Nationalmuseum für Zeitgenössische Geschichte Koreas:</strong> Überblick über die jüngere Geschichte.<br>• <strong>Leeum Museum of Art:</strong> Traditionelle und moderne Kunst auf hohem Niveau.<br>• <strong>Gyeongbokgung, Changdeokgung & Deoksugung:</strong> Die bekannten Paläste in Seoul.",
+          nature: "<strong>🌿 Natur mitten in der Stadt (Parks & Berge)</strong><br>• <strong>Seoul Forest Park:</strong> Schön zum Spazieren, Picknicken und für Cafés in der Nähe.<br>• <strong>Banpo Hangang Park:</strong> Entspannter Park direkt am Han-Fluss.<br>• <strong>Olympiapark:</strong> Weitläufige Grünflächen und Wege.<br>• <strong>Namsan, Bukhansan, Cheonggyesan & Namhansanseong:</strong> Von gemütlichen Spaziergängen bis zu Wanderungen.<br>• <strong>Haneul Park:</strong> Weite Ausblicke und Spazierwege.<br>• <strong>Ttukseom Hangang Park:</strong> Beliebter Flussufer-Park zum Abschalten.",
+          locals: "<strong>🔥 Beliebt bei Einheimischen</strong><br>• <strong>Seongsu Station Area:</strong> Trendviertel mit Cafés, Concept Stores und Pop-ups.<br>• <strong>Mangwon-Markt:</strong> Lebendiger lokaler Markt mit Snacks.<br>• <strong>Ikseon-dong:</strong> Enge Hanok-Gassen mit Cafés und Restaurants.<br>• <strong>Pangyo:</strong> Moderner Stadtteil mit vielen Restaurants und Cafés.<br>• <strong>Dongmyo:</strong> Besonderes Floh- und Vintage-Markt-Flair.<br>• <strong>Yongnidan-gil:</strong> Beliebte Gasse mit individuellen Lokalen.<br>• <strong>Haebangchon:</strong> Hanglage mit Aussicht, Bars, Cafés und Essen.<br>• <strong>Euljiro Pojangmacha:</strong> Lockeres Abend-Flair an Straßenständen.<br>• <strong>Daehak-ro (Hyehwa):</strong> Lebendiges Theater-, Kultur- und Ausgehviertel.",
+          tourists: "<strong>📸 Beliebte Touristenziele</strong><br>📢 <em>Hinweis: Hier sind extrem viele Touristen unterwegs und es kann sehr voll werden!</em><br>• Myeongdong, Gwangjang-Markt, Hongdae, Gangnam Station, Seongsu, COEX, Bukchon Hanok Village, Itaewon",
+          exciting: "<strong>🎢 Action & Erlebnis</strong><br>• <strong>Lotte World & Everland:</strong> Große Freizeitparks mit Fahrgeschäften und Paraden.<br>• <strong>Korean Folk Village (Yongin):</strong> Traditionelles Dorf mit Mitmach- und Kulturprogramm.<br>• <strong>Seoul Land:</strong> Abwechslungsreicher Freizeitpark.<br>• <strong>Donuimun Museum Village & Bukchon Hanok Village:</strong> Historische Gassen und traditionelle Hanok-Häuser.",
+          shopping: "<strong>🛍️ Einkaufen in Seoul</strong><br>• <strong>The Hyundai Seoul, Lotte World Mall/Kaufhaus, Starfield & COEX:</strong> Große Einkaufs- und Restaurantzentren.<br>• <strong>Olive Young:</strong> Erste Adresse für K-Beauty und Hautpflege.<br>• <strong>Daiso:</strong> Günstige Alltags- und Reiseartikel.<br>• <strong>Namdaemun-Markt:</strong> Lebhafter traditioneller Markt.",
+          food: "<strong>🍜 K-Food, das man probieren sollte (€ ~ €€€€)</strong><br>• <strong>€€€€:</strong> Rinder-BBQ (Galbi)<br>• <strong>€€€ ~ €€€€:</strong> Roher Fisch (Hoe)<br>• <strong>€€ ~ €€€:</strong> Schweine-BBQ (Samgyeopsal / Moksal), Bossam (gekochter Schweinebauch mit Beilagen)<br>• <strong>€€:</strong> Galbi-jjim (geschmorte Rinderrippen), Jjimdak (geschmortes Hähnchen), koreanische/amerikanische Pizza, Yukgaejang (€~€€)<br>• <strong>€:</strong> Bunsik (Tteokbokki, Sundae, Fischkuchen/Odeng, Frittiertes, Kimbap), Naengmyeon (kalte Nudeln – meist in BBQ-Restaurants), Bibimbap, Gukbap (Seolleongtang, Schweinesuppe, Katersuppe, Sprossensuppe), Alltagsgerichte (Kimchi-jjigae, scharfes Schweinefleisch/Jeyuk-bokkeum, Doenjang-jjigae, Bulgogi, Ssam-bap, gegrillter Fisch), Koreanisch-Chinesisch, Streetfood (Hot Dogs, Hotteok, Bungeoppang, Dakgangjeong, Spiral-Kartoffel, Tteok-kkochi, Eierbrot, Takoyaki <em>*japanischer Snack*</em>, So-tteok so-tteok, Waffeln, Tanghulu), Patbingsu, Korean Fried Chicken, Bonjuk (milder Reisbrei bei Unwohlsein), Convenience Stores, Kimchi-Reis, Janchi-guksu",
+          party: "<strong>🎉 Party & Nachtleben</strong><br>• <strong>Hongdae:</strong> Junge Clubs, Live-Musik-Bars und Straßenkunst.<br>• <strong>Gangnam:</strong> Schicke Lounges, Clubs und Late-Night-Dining.<br>• <strong>Itaewon:</strong> Internationale Bars, Rooftop-Pubs und vielfältiges Nachtleben.<br>• <strong>Konkuk University (Kondae):</strong> Lebendige Ausgehmeile mit Pubs und Pojangmachas."
+        },
         secTipsTitle: "Gut zu wissen & SOS",
         etiquetteList: "<li><strong>Kein Trinkgeld:</strong> Trinkgeld ist in Korea in Restaurants, Taxis und Hotels unüblich.</li><li><strong>Tischklingel:</strong> In vielen Restaurants gibt es einen kleinen Knopf am Tisch – einfach drücken, um das Personal zu rufen!</li><li><strong>Schuhe ausziehen:</strong> Wenn am Eingang eines traditionellen Restaurants ein Schuhregal steht, bitte Schuhe ausziehen.</li><li><strong>Steckdosen:</strong> 220V (Typ C/F) – genau dieselben Stecker wie in Deutschland!</li>",
         sosBox: "<strong>🆘 Notfall & Hilfe</strong><br>• Polizei: <strong>112</strong> | Feuerwehr & Notarzt: <strong>119</strong><br>• Korea Travel Helpline (EN/KO): <strong>1330</strong><br>• Braucht ihr Hilfe? Schreibt Kilian oder Soyeon jederzeit per WhatsApp / KakaoTalk (Soyeon ID: momandjsh)!"
@@ -673,8 +669,7 @@
         navArrival: "✈️ 입국/공항",
         navApps: "📱 필수앱/결제",
         navStay: "🏨 숙소 추천",
-        navExplore: "🏯 서울 명소",
-        navFood: "🍜 추천 음식",
+        navExplore: "🗺️ 서울 가이드 & 음식",
         navTips: "💡 에티켓/SOS",
         secArrivalTitle: "입국 및 공항 이동",
         entryTitle: "입국 준비 & 유심(eSIM)",
@@ -689,7 +684,8 @@
         appPapago: "식당 메뉴판이나 안내문 번역 시 구글 번역기보다 훨씬 자연스럽습니다.",
         appSubway: "오프라인에서도 볼 수 있는 깔끔한 서울 지하철 노선도 앱.",
         moneyTitle: "카드, 현금 & 티머니(T-money)",
-        moneyList: "<li><strong>티머니 카드(T-money Card):</strong> 편의점(CU, GS25, 7-Eleven)이나 지하철역에서 구매할 수 있습니다. 충전은 지하철역에서 <strong>현금(KRW)</strong>으로만 가능하고, 편의점에서는 현금과 카드 모두로 충전할 수 있습니다. <strong>30분 이내 무료 환승</strong>이 적용됩니다 (기본 승차 포함 <strong>총 5회 / 4회 환승</strong>).</li><li><strong>외국인 전화번호:</strong> 한국 번호가 없어도 실물 카드를 구매해 이용할 수 있습니다.</li>",secStayTitle: "추천 숙소 지역",
+        moneyList: "<li><strong>티머니 카드(T-money Card):</strong> 편의점(CU, GS25, 7-Eleven)이나 지하철역에서 구매할 수 있습니다. 충전은 지하철역에서 <strong>현금(KRW)</strong>으로만 가능하고, 편의점에서는 현금과 카드 모두로 충전할 수 있습니다.</li><li><strong>30분 이내 무료 환승</strong>이 적용됩니다 (기본 승차 포함 <strong>총 5회 / 4회 환승</strong>).</li><li><strong>외국인 전화번호:</strong> 한국 번호가 없어도 실물 카드를 구매해 이용할 수 있습니다.</li>",
+        secStayTitle: "추천 숙소 지역",
         stay1Title: "1. 홍대 / 연남동",
         stay1Desc: "비교적 합리적인 가격대의 숙소가 많고 카페, 맛집, 쇼핑 거리가 모여 있는 활기찬 지역입니다. 공항철도(AREX)를 타면 예식장 인근 김포공항역까지 환승 없이 15분 만에 도착합니다.",
         stay2Title: "2. 종로 / 명동 / 을지로",
@@ -697,20 +693,53 @@
         stay3Title: "3. 강남",
         stay3Desc: "세련된 도심 분위기와 쇼핑, 미식을 즐기기 좋은 지역입니다 (예식장까지는 대중교통 약 50~60분 소요).",
         stayTipTitle: "추천 호텔 브랜드 & 예약 팁",
-        stayTipList: "<li><strong>검증된 호텔 브랜드:</strong> 깔끔하고 외국어 소통이 원활한 <strong>신라스테이(Shilla Stay)</strong>, <strong>롯데호텔 / L7</strong>, 또는 <strong>메리어트(Marriott)</strong> 계열 호텔을 추천합니다.</li><li><strong>에어비앤비(Airbnb):</strong> 여럿이 함께 머물거나 장기 투숙할 때 좋은 선택지입니다.</li><li><strong>⚠️ '모텔(Motel)' 주의:</strong> 한국에서 '모텔'로 표기된 숙소는 일반 여행자용 숙소가 아닌 대실 위주의 숙박업소인 경우가 많으니 예약을 피하시는 것이 좋습니다.</li>",secExploreTitle: "서울 추천 코스",
-        exp1Title: "경복궁 & 북촌 한옥마을",
-        exp1Desc: "서울의 대표적인 고궁과 수문장 교대식을 관람하고, 인근 북촌 한옥마을의 고즈넉한 골목을 산책해 보세요.",
-        exp2Title: "성수동 & 연남동",
-        exp2Desc: "개성 있는 카페와 디자이너 팝업 스토어가 모여 있는 가장 트렌디한 서울의 동네입니다.",
-        exp3Title: "남산 N서울타워 & 청계천",
-        exp3Desc: "케이블카를 타고 남산에 올라 서울의 야경을 감상한 뒤, 청계천 물길을 따라 저녁 산책을 즐겨보세요.",
-        secFoodTitle: "꼭 먹어봐야 할 K-Food",
-        foodList: "<li><strong>코리안 바비큐 (삼겹살 / 한우):</strong> 상추와 깻잎에 고기, 마늘, 쌈장을 곁들여 먹는 한국 대표 식사 문화입니다.</li><li><strong>치맥 (치킨 & 맥주):</strong> 바삭한 한국식 프라이드/양념치킨과 시원한 생맥주의 조합을 꼭 경험해 보세요.</li><li><strong>광장시장 길거리 음식:</strong> 빈대떡, 칼국수 등 활기찬 한국 전통 시장 분위기를 느낄 수 있습니다.</li><li><strong>비빔밥 & 사찰음식:</strong> 채식/비건 하객분들께 추천합니다. 인사동 인근에서 훌륭한 사찰음식점을 찾으실 수 있습니다.</li>",
+        stayTipList: "<li><strong>검증된 호텔 브랜드:</strong> 깔끔하고 외국어 소통이 원활한 <strong>신라스테이(Shilla Stay)</strong>, <strong>롯데호텔 / L7</strong>, 또는 <strong>메리어트(Marriott)</strong> 계열 호텔을 추천합니다.</li><li><strong>에어비앤비(Airbnb):</strong> 여럿이 함께 머물거나 장기 투숙할 때 좋은 선택지입니다.</li><li><strong>⚠️ '모텔(Motel)' 주의:</strong> 한국에서 '모텔'로 표기된 숙소는 일반 여행자용 숙소가 아닌 대실 위주의 숙박업소인 경우가 많으니 예약을 피하시는 것이 좋습니다.</li>",
+        seoulGuideTitle: "서울 갈만한 곳 & 먹거리",
+        seoulMapCaption: "원하는 카테고리 탭을 누르면 테마별 안내가 나옵니다!",
+        tabAvoid: "⚠️ 피할 곳",
+        tabViews: "🏙️ 서울 뷰",
+        tabCulture: "🏯 고궁·뮤지엄",
+        tabNature: "🌿 도심 자연",
+        tabLocals: "🔥 현지인 핫플",
+        tabTourists: "📸 관광객 많음",
+        tabExciting: "🎢 익사이팅",
+        tabShopping: "🛍️ 쇼핑",
+        tabFood: "🍜 K-Food (€~€€€€)",
+        tabParty: "🎉 파티할 곳",
+        panels: {
+          avoid: "<strong>⚠️ 여행자 기준 피하는 것을 권장하는 곳</strong><br>• <strong>서울역 일대(심야/일부 구역):</strong> 밤늦은 시간이나 일부 구역은 혼잡하거나 분위기가 어수선할 수 있어 늦은 밤 도보 이동은 피하는 편이 좋아요.<br>• <strong>대림동 / 신림동 / 부천시:</strong> 첫 방문 여행자 기준으로 관광 매력이 크지 않거나 밤늦은 유흥가 밀집·외곽 이동 동선을 고려할 때 숙소나 주요 여행 코스로는 추천하지 않습니다.",
+          views: "<strong>🏙️ 서울 뷰를 볼 수 있는 곳</strong><br>• <strong>낙산공원:</strong> 성곽길을 따라 걷기 좋고 서울 도심 전망이 예뻐요.<br>• <strong>북한산:</strong> 등산을 좋아하신다면 서울의 탁 트인 산·도심 뷰를 즐길 수 있어요.<br>• <strong>남산타워(N서울타워):</strong> 케이블카나 산책로로 올라가 서울 시내와 야경을 보기 좋아요.<br>• <strong>롯데월드타워(서울스카이):</strong> 초고층 전망대에서 서울 전경을 한눈에 내려다볼 수 있어요.",
+          culture: "<strong>🏯 뮤지엄 & 고궁</strong><br>• <strong>국립중앙박물관(국중박):</strong> 한국 역사와 유물을 넓고 쾌적하게 둘러볼 수 있어요.<br>• <strong>서대문형무소역사관:</strong> 근현대 역사를 깊이 있게 살펴볼 수 있는 곳입니다.<br>• <strong>대한민국역사박물관:</strong> 한국의 현대사를 알기 쉽게 정리해 둔 박물관이에요.<br>• <strong>리움미술관:</strong> 전통 미술부터 현대미술까지 수준 높은 전시를 볼 수 있어요.<br>• <strong>경복궁 / 창덕궁 / 덕수궁:</strong> 각기 다른 매력이 있는 서울의 대표 궁궐들입니다.",
+          nature: "<strong>🌿 도심 속의 자연 (공원·산)</strong><br>• <strong>서울숲공원:</strong> 산책과 피크닉, 주변 카페 나들이를 함께 즐기기 좋아요.<br>• <strong>반포한강공원:</strong> 한강 바람을 쐬며 쉬기 좋은 대표 한강 공원입니다.<br>• <strong>올림픽공원:</strong> 넓고 여유로운 잔디와 산책로가 잘 되어 있어요.<br>• <strong>남산타워 / 북한산 / 청계산 / 남한산성:</strong> 가벼운 산책부터 등산까지 취향대로 선택할 수 있어요.<br>• <strong>하늘공원:</strong> 탁 트인 풍경과 억새·산책로가 매력적인 공원입니다.<br>• <strong>뚝섬한강공원:</strong> 강변 산책과 휴식을 즐기기 좋아요.",
+          locals: "<strong>🔥 서울 사람들에게 핫한 곳</strong><br>• <strong>성수역 일대:</strong> 감각적인 카페, 편집숍, 팝업 공간이 모인 트렌디한 동네예요.<br>• <strong>망원시장:</strong> 동네 시장 특유의 활기와 먹거리를 즐기기 좋아요.<br>• <strong>익선동:</strong> 한옥 골목 감성의 카페와 식당들이 모여 있어요.<br>• <strong>판교:</strong> 깔끔한 현대적 분위기와 맛집·카페가 자리한 지역입니다.<br>• <strong>동묘:</strong> 독특한 빈티지·구제 시장 분위기를 느낄 수 있어요.<br>• <strong>용리단길:</strong> 개성 있는 맛집과 카페가 모여 있는 인기 골목입니다.<br>• <strong>해방촌:</strong> 언덕길 뷰와 개성 있는 바·식당·카페가 어우러진 곳이에요.<br>• <strong>을지로 포장마차:</strong> 퇴근길 로컬 감성과 저녁 분위기를 느끼기 좋아요.<br>• <strong>대학로:</strong> 연극·공연 문화와 활기찬 거리 분위기를 즐길 수 있어요.",
+          tourists: "<strong>📸 관광객이 많이 가는 곳</strong><br>📢 <em>안내: 아래 장소들은 외국인이 매우 많아 북적일 수 있습니다.</em><br>• 명동, 광장시장, 홍대, 강남역, 성수, 코엑스, 북촌한옥마을, 이태원",
+          exciting: "<strong>🎢 익사이팅하게 즐길 수 있는 곳</strong><br>• <strong>롯데월드 / 에버랜드:</strong> 놀이기구와 퍼레이드를 즐기기 좋은 테마파크예요.<br>• <strong>용인 한국민속촌:</strong> 전통 가옥과 민속 체험을 생생하게 즐길 수 있습니다.<br>• <strong>서울랜드:</strong> 가족 단위 나들이로 좋은 놀이공원이에요.<br>• <strong>돈의문박물관마을 / 북촌한옥마을:</strong> 옛 골목과 전통 한옥 분위기를 걸으며 체험하기 좋아요.",
+          shopping: "<strong>🛍️ 쇼핑할 곳</strong><br>• <strong>더현대 서울 / 롯데월드몰·백화점 / 스타필드 / 코엑스:</strong> 날씨와 상관없이 쾌적하게 쇼핑·식사를 즐기기 좋아요.<br>• <strong>올리브영:</strong> K-뷰티·스킨케어 쇼핑의 필수 코스입니다.<br>• <strong>다이소:</strong> 가성비 좋은 생활용품·여행 소품을 구경하기 좋아요.<br>• <strong>남대문시장:</strong> 다양한 잡화와 시장 구경 재미가 있어요.",
+          food: "<strong>🍜 한국에 왔다면 꼭 먹어봐야 할 음식 (€ ~ €€€€)</strong><br>• <strong>€€€€:</strong> 소고기(갈비)<br>• <strong>€€€ ~ €€€€:</strong> 회<br>• <strong>€€ ~ €€€:</strong> 돼지고기(삼겹살/목살), 보쌈<br>• <strong>€€:</strong> 갈비찜, 찜닭, 한국식/미국식 피자, 육개장(€~€€)<br>• <strong>€:</strong> 분식(떡볶이, 순대, 오뎅/어묵, 튀김, 김밥), 냉면(물/비빔 - 주로 고기집에서 판매), 비빔밥, 국밥(설렁탕, 돼지국밥, 해장국, 콩나물국밥), 일반 밥집(김치찌개, 제육볶음, 된장찌개, 불고기, 쌈밥, 생선구이 정식), 한국식 중식, 길거리 음식(핫도그, 호떡, 붕어빵, 닭강정, 회오리감자, 떡꼬치, 계란빵, 타코야끼 <em>*일본 음식*</em>, 소떡소떡, 와플, 탕후루), 팥빙수, 치킨, 본죽(속이 안 좋거나 아플 경우 추천), 편의점, 김치볶음밥, 잔치국수",
+          party: "<strong>🎉 파티할 곳 (나이트라이프)</strong><br>• <strong>홍대:</strong> 젊은 분위기의 클럽, 펍, 라이브 바와 버스킹 문화가 활발해요.<br>• <strong>강남:</strong> 세련된 라운지와 클럽, 밤늦게까지 즐기는 다이닝이 모여 있어요.<br>• <strong>이태원:</strong> 다국적 펍과 루프탑 바, 이국적인 파티 분위기를 즐기기 좋아요.<br>• <strong>건대(건국대입구):</strong> 활기찬 대학가 거리와 펍, 포차가 모여 있습니다."
+        },
         secTipsTitle: "한국 기본 에티켓 & 긴급 연락처",
         etiquetteList: "<li><strong>팁(Tip) 문화 없음:</strong> 한국은 식당, 택시, 호텔 어디에서도 별도의 팁을 주지 않습니다.</li><li><strong>테이블 호출벨:</strong> 식당 테이블 위 작은 버튼을 누르면 직원이 바로 옵니다.</li><li><strong>신발 벗기:</strong> 전통 식당이나 가정집 입구에 신발장이 있다면 신발을 벗고 들어가세요.</li><li><strong>전압:</strong> 220V (C/F 타입) — 독일/유럽에서 쓰시는 플러그 그대로 사용 가능합니다!</li>",
-        sosBox: "<strong>🆘 긴급 전화 및 도움</strong><br>• 경찰: <strong>112</strong> | 소방/응급실: <strong>119</strong><br>• 관광통역안내전화 (영/한): <strong>1330</strong><br>• 도움이 필요하시면 언제든 신랑·신부에게 카카오톡이나 WhatsApp으로 연락해 주세요!"
+        sosBox: "<strong>🆘 긴급 전화 및 도움</strong><br>• 경찰: <strong>112</strong> | 소방/응급실: <strong>119</strong><br>• 관광통역안내전화 (영/한): <strong>1330</strong><br>• 도움이 필요하시면 언제든 신랑·신부에게 카카오톡이나 WhatsApp으로 연락해 주세요 (Soyeon ID: momandjsh)!"
       }
     };
+
+    function switchSeoulTab(tabKey) {
+      currentSeoulTab = tabKey;
+      document.querySelectorAll('#seoulTabs .seoul-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabKey);
+      });
+      renderSeoulTabContent();
+    }
+
+    function renderSeoulTabContent() {
+      const lang = document.documentElement.getAttribute('data-lang') || 'en';
+      const dict = translations[lang] || translations['en'];
+      const panelEl = document.getElementById('seoulTabPanel');
+      if (panelEl && dict.panels && dict.panels[currentSeoulTab]) {
+        panelEl.innerHTML = dict.panels[currentSeoulTab];
+      }
+    }
 
     function getInitialLanguage() {
       const urlParams = new URLSearchParams(window.location.search);
@@ -740,7 +769,8 @@
         }
       });
 
-      // 청첩장으로 돌아가기 버튼에도 현재 언어 파라미터 유지
+      renderSeoulTabContent();
+
       const backLink = document.getElementById('backLink');
       if (backLink) {
         backLink.href = `index.html?lang=${lang}`;
