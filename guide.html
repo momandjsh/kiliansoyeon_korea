@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Seoul & Korea Travel Guide | Kilian & Soyeon</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-color: #5c3a21;
+      --accent-color: #c47b4b;
+      --bg-cream: #f4ece1;
+      --bg-section: #eadecd;
+      --card-bg: #ffffff;
+      --text-dark: #3a2e26;
+      --text-muted: #6e5d52;
+      --border-color: #d6c8b6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #dfd4c5;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    [data-lang="ko"] body {
+      font-family: 'Gowun Batang', 'Noto Sans KR', serif;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-cream);
+      position: relative;
+      box-shadow: 0 0 24px rgba(0,0,0,0.15);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    @media (min-width: 600px) {
+      body { padding: 20px 0; }
+      .app-container { border-radius: 16px; overflow: hidden; }
+    }
+
+    /* 상단 네비게이션 (청첩장 돌아가기 + 언어 전환) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(244, 236, 225, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      color: var(--primary-color);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .lang-switcher {
+      background: #fff;
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: #999;
+    }
+
+    .lang-btn.active {
+      color: var(--primary-color);
+      text-decoration: underline;
+    }
+
+    /* 히어로 헤더 */
+    .guide-hero {
+      padding: 36px 24px 28px;
+      text-align: center;
+      background: linear-gradient(180deg, #eadecd 0%, #f4ece1 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .guide-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .guide-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      color: var(--primary-color);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .guide-subtitle {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    /* 빠른 이동 목차 (Pill 메뉴) */
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 18px;
+      background: var(--bg-cream);
+      border-bottom: 1px solid #e5dacb;
+      scrollbar-width: none;
+    }
+    .quick-nav::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-color);
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 16px;
+    }
+
+    /* 섹션 공통 */
+    .section {
+      padding: 32px 20px;
+      border-bottom: 1px solid #e4d9c9;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-icon {
+      font-size: 20px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    /* 카드 스타일 */
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(92, 58, 33, 0.04);
+    }
+
+    .info-card:last-child { margin-bottom: 0; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      background: var(--bg-section);
+      color: var(--primary-color);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .card-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-dark);
+      word-break: keep-all;
+    }
+
+    .card-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .card-list li {
+      font-size: 13.5px;
+      line-height: 1.6;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .card-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    /* 필수 앱 그리드 */
+    .app-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .app-box {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .app-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary-color);
+      margin-bottom: 4px;
+    }
+
+    .app-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    /* 링크 버튼 */
+    .mini-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary-color);
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    /* 비상 연락처 박스 */
+    .sos-box {
+      background: #fdf8f2;
+      border: 1px dashed var(--accent-color);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 16px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- 상단 바 -->
+    <header class="top-bar">
+      <a href="index.html" id="backLink" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> <span data-i18n="backBtn">Invitation</span>
+      </a>
+      <div class="lang-switcher">
+        <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" id="btn-de" onclick="setLanguage('de')">DE</button>
+        <button class="lang-btn" id="btn-ko" onclick="setLanguage('ko')">한</button>
+      </div>
+    </header>
+
+    <!-- 히어로 -->
+    <section class="guide-hero">
+      <div class="guide-badge">Kilian & Soyeon's Wedding</div>
+      <h1 class="guide-title" data-i18n="heroTitle">Welcome to Seoul!</h1>
+      <p class="guide-subtitle" data-i18n="heroSub">
+        Thank you for traveling across the world to celebrate with us. Here is a handy guide to help you enjoy Korea smoothly.
+      </p>
+    </section>
+
+    <!-- 빠른 이동 탭 -->
+    <nav class="quick-nav">
+      <a href="#arrival" class="nav-pill" data-i18n="navArrival">✈️ Arrival</a>
+      <a href="#apps" class="nav-pill" data-i18n="navApps">📱 Apps & Money</a>
+      <a href="#stay" class="nav-pill" data-i18n="navStay">🏨 Where to Stay</a>
+      <a href="#explore" class="nav-pill" data-i18n="navExplore">🏯 Explore Seoul</a>
+      <a href="#food" class="nav-pill" data-i18n="navFood">🍜 K-Food</a>
+      <a href="#tips" class="nav-pill" data-i18n="navTips">💡 Etiquette & SOS</a>
+    </nav>
+
+    <!-- 1. 입국 및 공항 이동 -->
+    <section class="section" id="arrival">
+      <div class="section-header">
+        <span class="section-icon">✈️</span>
+        <h2 class="section-title" data-i18n="secArrivalTitle">Arrival & Airport Transfer</h2>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title">
+          <span data-i18n="entryTitle">Entry & SIM / eSIM</span>
+          <span class="card-tag">Before Flight</span>
+        </div>
+        <ul class="card-list" data-i18n="entryList">
+          <li>Check K-ETA / Q-Code or Arrival Card rules before departure (German/EU citizens are often exempt from K-ETA, please verify).</li>
+          <li><strong>Data:</strong> Purchase a Korea eSIM online in advance (Airalo, Holafly, KT/SKT) or pick up a SIM/Wi-Fi egg at Incheon Airport (ICN).</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title">
+          <span data-i18n="airportTitle">Incheon Airport (ICN) → Seoul / Venue</span>
+          <span class="card-tag">~40-60 min</span>
+        </div>
+        <ul class="card-list" data-i18n="airportList">
+          <li><strong>AREX (Airport Railroad):</strong> Direct & affordable train to Gimpo Airport Station (right next to Mayfield Hotel!) and Seoul Station.</li>
+          <li><strong>Airport Limousine Bus:</strong> Comfortable coach buses going directly to major hotel districts (Hongdae, Myeongdong, Gangnam).</li>
+          <li><strong>Taxi:</strong> Official taxis are safe and metered. Use Kakao T or Uber app.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. 필수 앱 & 결제/교통 -->
+    <section class="section" id="apps">
+      <div class="section-header">
+        <span class="section-icon">📱</span>
+        <h2 class="section-title" data-i18n="secAppsTitle">Must-Have Apps & Money</h2>
+      </div>
+
+      <div class="info-card" style="background: #fdf8f2;">
+        <p class="card-text" data-i18n="mapWarning">
+          ⚠️ <strong>Important:</strong> Google Maps walking & driving navigation does <strong>not</strong> work properly in South Korea. Please download Naver Map or KakaoMap!
+        </p>
+      </div>
+
+      <div class="app-grid">
+        <div class="app-box">
+          <div class="app-name">🗺️ Naver Map</div>
+          <div class="app-desc" data-i18n="appNaver">Best navigation app for walking, subway, and buses (supports English).</div>
+        </div>
+        <div class="app-box">
+          <div class="app-name">🚕 Uber / Kakao T</div>
+          <div class="app-desc" data-i18n="appTaxi">Your existing Uber app works directly in Seoul to call local taxis!</div>
+        </div>
+        <div class="app-box">
+          <div class="app-name">🗣️ Papago</div>
+          <div class="app-desc" data-i18n="appPapago">Much more accurate than Google Translate for Korean menus & signs.</div>
+        </div>
+        <div class="app-box">
+          <div class="app-name">🚇 Subway Korea</div>
+          <div class="app-desc" data-i18n="appSubway">Clean offline subway map & route planner for Seoul Metro.</div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top: 14px;">
+        <div class="card-title"><span data-i18n="moneyTitle">Cards, Cash & T-money</span></div>
+        <ul class="card-list" data-i18n="moneyList">
+          <li><strong>Credit/Debit Cards:</strong> Visa & Mastercard are accepted almost everywhere (even for small amounts).</li>
+          <li><strong>T-money Card:</strong> Buy this transit card at any convenience store (CU, GS25, 7-Eleven) and top it up with <strong>cash (KRW)</strong> to ride subways, buses, and taxis.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 숙소 추천 -->
+    <section class="section" id="stay">
+      <div class="section-header">
+        <span class="section-icon">🏨</span>
+        <h2 class="section-title" data-i18n="secStayTitle">Where to Stay</h2>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title">
+          <span data-i18n="stay1Title">1. Mayfield Hotel (Wedding Venue)</span>
+          <span class="card-tag">Convenience</span>
+        </div>
+        <p class="card-text" data-i18n="stay1Desc">
+          Located 5 mins from Gimpo Airport. Staying here makes the wedding day super relaxed, especially with the afternoon break and after-party!
+        </p>
+        <a href="https://maps.app.goo.gl/rB1XFjP8S8x6Bf8j9" target="_blank" class="mini-link">📍 Google Maps</a>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title">
+          <span data-i18n="stay2Title">2. Hongdae / Yeonnam-dong</span>
+          <span class="card-tag">Direct AREX Line</span>
+        </div>
+        <p class="card-text" data-i18n="stay2Desc">
+          Lively area full of cafes, restaurants, and shops. Direct 15-minute train ride on the AREX line to Gimpo Airport (the venue).
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title">
+          <span data-i18n="stay3Title">3. Jongno / Euljiro / Myeongdong</span>
+          <span class="card-tag">Sightseeing</span>
+        </div>
+        <p class="card-text" data-i18n="stay3Desc">
+          Best central base for visiting royal palaces, traditional villages, and historic markets.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 서울 추천 코스 -->
+    <section class="section" id="explore">
+      <div class="section-header">
+        <span class="section-icon">🏯</span>
+        <h2 class="section-title" data-i18n="secExploreTitle">Explore Seoul</h2>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title"><span data-i18n="exp1Title">Gyeongbokgung Palace & Bukchon</span></div>
+        <p class="card-text" data-i18n="exp1Desc">
+          The grandest royal palace in Seoul. Watch the Royal Guard Changing Ceremony and stroll through nearby Bukchon Hanok Village.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title"><span data-i18n="exp2Title">Seongsu-dong & Yeonnam-dong</span></div>
+        <p class="card-text" data-i18n="exp2Desc">
+          Trendy neighborhoods famous for aesthetic cafes, Korean designer pop-up stores, and vibrant local culture.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title"><span data-i18n="exp3Title">Namsan Seoul Tower & Cheonggyecheon</span></div>
+        <p class="card-text" data-i18n="exp3Desc">
+          Take the cable car up Namsan for a panoramic sunset/night view of Seoul, followed by an evening walk along the Cheonggyecheon stream.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. 음식 & 식사 팁 -->
+    <section class="section" id="food">
+      <div class="section-header">
+        <span class="section-icon">🍜</span>
+        <h2 class="section-title" data-i18n="secFoodTitle">Must-Try K-Food</h2>
+      </div>
+
+      <div class="info-card">
+        <ul class="card-list" data-i18n="foodList">
+          <li><strong>Korean BBQ (Samgyeopsal / Hanwoo):</strong> Grilled pork belly or premium Korean beef wrapped in fresh lettuce leaves with garlic & ssamjang.</li>
+          <li><strong>Chimaek (Chicken & Beer):</strong> Crispy Korean fried chicken paired with cold draft beer—a must-do evening experience!</li>
+          <li><strong>Gwangjang Market:</strong> Historic street food market famous for Bindaetteok (mung bean pancakes) and handmade knife-cut noodles.</li>
+          <li><strong>Bibimbap & Temple Food:</strong> Great options for vegetarian/vegan guests. Look for "사찰음식" (Temple Food) in Insadong.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. 에티켓 & 긴급 연락처 -->
+    <section class="section" id="tips">
+      <div class="section-header">
+        <span class="section-icon">💡</span>
+        <h2 class="section-title" data-i18n="secTipsTitle">Good to Know & SOS</h2>
+      </div>
+
+      <div class="info-card">
+        <ul class="card-list" data-i18n="etiquetteList">
+          <li><strong>No Tipping:</strong> Tipping is not expected or practiced in restaurants, taxis, or hotels in Korea.</li>
+          <li><strong>Table Bell:</strong> Many restaurants have a small button on the table—press it to call the staff!</li>
+          <li><strong>Shoes Off:</strong> If you see a raised floor or shoe rack at the entrance (traditional restaurants/homes), take off your shoes.</li>
+          <li><strong>Voltage:</strong> 220V (Type C/F plugs)—exact same plugs as in Germany/Europe!</li>
+        </ul>
+      </div>
+
+      <div class="sos-box" data-i18n="sosBox">
+        <strong>🆘 Emergency & Help</strong><br>
+        • Police: <strong>112</strong> | Fire & Ambulance: <strong>119</strong><br>
+        • Korea Travel Helpline (EN/DE/KO): <strong>1330</strong><br>
+        • Need help? Message Kilian or Soyeon anytime on WhatsApp / KakaoTalk!
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Safe travels to Seoul! See you on September 26, 2027 ❤️</p>
+      <p style="margin-top: 6px;">© 2027 Kilian & Soyeon</p>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        backBtn: "Invitation",
+        heroTitle: "Welcome to Seoul!",
+        heroSub: "Thank you for traveling across the world to celebrate with us. Here is a handy guide to help you enjoy Korea smoothly.",
+        navArrival: "✈️ Arrival",
+        navApps: "📱 Apps & Money",
+        navStay: "🏨 Where to Stay",
+        navExplore: "🏯 Explore Seoul",
+        navFood: "🍜 K-Food",
+        navTips: "💡 Etiquette & SOS",
+        secArrivalTitle: "Arrival & Airport Transfer",
+        entryTitle: "Entry & SIM / eSIM",
+        entryList: "<li>Check K-ETA / Arrival Card rules before departure (German/EU citizens are generally exempt from K-ETA, please verify before flying).</li><li><strong>Data:</strong> Purchase a Korea eSIM online in advance (Airalo, Holafly, KT/SKT) or pick up a SIM/Wi-Fi router at Incheon Airport (ICN).</li>",
+        airportTitle: "Incheon Airport (ICN) → Seoul / Venue",
+        airportList: "<li><strong>AREX (Airport Railroad):</strong> Fast & affordable train stopping at Gimpo Airport Station (right next to Mayfield Hotel!) and Seoul Station.</li><li><strong>Airport Limousine Bus:</strong> Comfortable coach buses going directly to major hotel areas (Hongdae, Myeongdong, Gangnam).</li><li><strong>Taxi:</strong> Official taxis are safe and metered. Use the Uber or Kakao T app.</li>",
+        secAppsTitle: "Must-Have Apps & Money",
+        mapWarning: "⚠️ <strong>Important:</strong> Google Maps walking & driving navigation does <strong>not</strong> work properly in South Korea. Please download Naver Map or KakaoMap!",
+        appNaver: "Best navigation app for walking, subway, and buses (supports English).",
+        appTaxi: "Your existing Uber app works directly in Seoul to call local taxis!",
+        appPapago: "Much more accurate than Google Translate for Korean menus & signs.",
+        appSubway: "Clean offline subway map & route planner for Seoul Metro.",
+        moneyTitle: "Cards, Cash & T-money",
+        moneyList: "<li><strong>Credit/Debit Cards:</strong> Visa & Mastercard are accepted almost everywhere (even for small amounts).</li><li><strong>T-money Card:</strong> Buy this transit card at any convenience store (CU, GS25, 7-Eleven) and top it up with <strong>cash (KRW)</strong> to ride subways, buses, and taxis.</li>",
+        secStayTitle: "Where to Stay",
+        stay1Title: "1. Mayfield Hotel (Wedding Venue)",
+        stay1Desc: "Located 5 mins from Gimpo Airport. Staying here makes the wedding day super relaxed, especially with the afternoon break and after-party!",
+        stay2Title: "2. Hongdae / Yeonnam-dong",
+        stay2Desc: "Lively area full of cafes, restaurants, and shops. Direct 15-minute train ride on the AREX line to Gimpo Airport (the venue).",
+        stay3Title: "3. Jongno / Euljiro / Myeongdong",
+        stay3Desc: "Best central base for visiting royal palaces, traditional villages, and historic markets.",
+        secExploreTitle: "Explore Seoul",
+        exp1Title: "Gyeongbokgung Palace & Bukchon",
+        exp1Desc: "The grandest royal palace in Seoul. Watch the Royal Guard Changing Ceremony and stroll through nearby Bukchon Hanok Village.",
+        exp2Title: "Seongsu-dong & Yeonnam-dong",
+        exp2Desc: "Trendy neighborhoods famous for aesthetic cafes, Korean designer pop-up stores, and vibrant local culture.",
+        exp3Title: "Namsan Seoul Tower & Cheonggyecheon",
+        exp3Desc: "Take the cable car up Namsan for a panoramic sunset/night view of Seoul, followed by an evening walk along the Cheonggyecheon stream.",
+        secFoodTitle: "Must-Try K-Food",
+        foodList: "<li><strong>Korean BBQ (Samgyeopsal / Hanwoo):</strong> Grilled pork belly or premium Korean beef wrapped in fresh lettuce leaves with garlic & ssamjang.</li><li><strong>Chimaek (Chicken & Beer):</strong> Crispy Korean fried chicken paired with cold draft beer—a must-do evening experience!</li><li><strong>Gwangjang Market:</strong> Historic street food market famous for Bindaetteok (mung bean pancakes) and handmade knife-cut noodles.</li><li><strong>Bibimbap & Temple Food:</strong> Great options for vegetarian/vegan guests. Look for \"사찰음식\" (Temple Food) in Insadong.</li>",
+        secTipsTitle: "Good to Know & SOS",
+        etiquetteList: "<li><strong>No Tipping:</strong> Tipping is not expected or practiced in restaurants, taxis, or hotels in Korea.</li><li><strong>Table Bell:</strong> Many restaurants have a small button on the table—press it to call the staff!</li><li><strong>Shoes Off:</strong> If you see a raised floor or shoe rack at the entrance (traditional restaurants/homes), take off your shoes.</li><li><strong>Voltage:</strong> 220V (Type C/F plugs)—exact same plugs as in Germany/Europe!</li>",
+        sosBox: "<strong>🆘 Emergency & Help</strong><br>• Police: <strong>112</strong> | Fire & Ambulance: <strong>119</strong><br>• Korea Travel Helpline (EN/KO): <strong>1330</strong><br>• Need help? Message Kilian or Soyeon anytime on WhatsApp / KakaoTalk!"
+      },
+      de: {
+        backBtn: "Einladung",
+        heroTitle: "Willkommen in Seoul!",
+        heroSub: "Danke, dass ihr den weiten Weg auf euch nehmt, um mit uns zu feiern! Hier findet ihr alle wichtigen Tipps für eure Reise nach Korea.",
+        navArrival: "✈️ Anreise",
+        navApps: "📱 Apps & Geld",
+        navStay: "🏨 Unterkünfte",
+        navExplore: "🏯 Seoul entdecken",
+        navFood: "🍜 K-Food",
+        navTips: "💡 Tipps & SOS",
+        secArrivalTitle: "Anreise & Flughafentransfer",
+        entryTitle: "Einreise & SIM / eSIM",
+        entryList: "<li>Prüft vor Abflug die aktuellen K-ETA / Einreisekarten-Regeln (deutsche Staatsbürger sind meist von K-ETA befreit, bitte vorab kurz prüfen).</li><li><strong>Internet:</strong> Besorgt euch vorab online eine Korea-eSIM (z. B. Airalo, Holafly, KT/SKT) oder holt euch eine SIM-Karte direkt am Flughafen Incheon (ICN).</li>",
+        airportTitle: "Flughafen Incheon (ICN) → Seoul / Hochzeitslocation",
+        airportList: "<li><strong>AREX (Flughafenzug):</strong> Schneller & günstiger Zug, der direkt an der Gimpo Airport Station (direkt beim Mayfield Hotel!) und am Hauptbahnhof Seoul hält.</li><li><strong>Airport Limousine Bus:</strong> Bequeme Reisebusse direkt zu den wichtigsten Hotelvierteln (Hongdae, Myeongdong, Gangnam).</li><li><strong>Taxi:</strong> Offizielle Taxis sind sicher und fahren mit Taxameter. Nutzt am besten Uber oder Kakao T.</li>",
+        secAppsTitle: "Wichtige Apps & Bezahlen",
+        mapWarning: "⚠️ <strong>Wichtig:</strong> Google Maps funktioniert in Südkorea für Fußgänger- und Autorouten <strong>nicht</strong> zuverlässig. Bitte ladet euch vorab <strong>Naver Map</strong> oder <strong>KakaoMap</strong> herunter!",
+        appNaver: "Beste Navigations-App für Fußwege, U-Bahn und Busse (auf Englisch verfügbar).",
+        appTaxi: "Eure bestehende Uber-App funktioniert direkt in Seoul, um lokale Taxis zu rufen!",
+        appPapago: "Deutlich genauer als Google Translate für koreanische Speisekarten & Schilder.",
+        appSubway: "Übersichtlicher Offline-U-Bahn-Plan & Routenplaner für Seoul.",
+        moneyTitle: "Kreditkarte, Bargeld & T-money",
+        moneyList: "<li><strong>Kreditkarten:</strong> Visa & Mastercard werden fast überall akzeptiert (auch für Kleinstbeträge).</li><li><strong>T-money Karte:</strong> Kauft diese Guthabenkarte in jedem Convenience Store (CU, GS25, 7-Eleven) und ladet sie mit <strong>Bargeld (KRW)</strong> auf, um U-Bahn, Bus und Taxi zu bezahlen.</li>",
+        secStayTitle: "Wo übernachten?",
+        stay1Title: "1. Mayfield Hotel (Hochzeitslocation)",
+        stay1Desc: "Nur 5 Min. vom Flughafen Gimpo entfernt. Ideal für einen entspannten Hochzeitstag – besonders praktisch wegen der Nachmittagspause und der After-Party!",
+        stay2Title: "2. Hongdae / Yeonnam-dong",
+        stay2Desc: "Lebendiges Viertel voller Cafés, Restaurants und Shops. Direkte 15-minütige Verbindung mit dem AREX-Zug zum Flughafen Gimpo (Location).",
+        stay3Title: "3. Jongno / Euljiro / Myeongdong",
+        stay3Desc: "Perfekter zentraler Ausgangspunkt für Königspaläste, traditionelle Hanok-Dörfer und historische Märkte.",
+        secExploreTitle: "Seoul entdecken",
+        exp1Title: "Gyeongbokgung-Palast & Bukchon",
+        exp1Desc: "Der größte Königspalast Seouls. Schaut euch die Wachablösung an und schlendert durch das nahegelegene traditionelle Dorf Bukchon Hanok Village.",
+        exp2Title: "Seongsu-dong & Yeonnam-dong",
+        exp2Desc: "Angesagte Trendviertel mit besonderen Cafés, lokalen Design-Pop-ups und junger Kultur.",
+        exp3Title: "Namsan Seoul Tower & Cheonggyecheon",
+        exp3Desc: "Fahrt mit der Seilbahn auf den Namsan für einen Panoramablick über Seoul bei Nacht und spaziert danach entlang des Cheonggyecheon-Bachs.",
+        secFoodTitle: "Koreanisches Essen (Must-Try)",
+        foodList: "<li><strong>Korean BBQ (Samgyeopsal / Hanwoo):</strong> Gegrillter Schweinebauch oder hochwertiges koreanisches Rindfleisch, eingewickelt in Salatblätter mit Knoblauch & Ssamjang.</li><li><strong>Chimaek (Chicken & Beer):</strong> Knuspriges Korean Fried Chicken mit kaltem Bier – ein absolutes Muss am Abend!</li><li><strong>Gwangjang-Markt:</strong> Historischer Streetfood-Markt, berühmt für Bindaetteok (Mungbohnen-Pfannkuchen) und handgemachte Nudelsuppe.</li><li><strong>Bibimbap & Tempelküche:</strong> Super Optionen für Vegetarier & Veganer. Sucht in Insadong nach \"사찰음식\" (Temple Food).</li>",
+        secTipsTitle: "Gut zu wissen & SOS",
+        etiquetteList: "<li><strong>Kein Trinkgeld:</strong> Trinkgeld ist in Korea in Restaurants, Taxis und Hotels unüblich.</li><li><strong>Tischklingel:</strong> In vielen Restaurants gibt es einen kleinen Knopf am Tisch – einfach drücken, um das Personal zu rufen!</li><li><strong>Schuhe ausziehen:</strong> Wenn am Eingang eines traditionellen Restaurants ein Schuhregal steht, bitte Schuhe ausziehen.</li><li><strong>Steckdosen:</strong> 220V (Typ C/F) – genau dieselben Stecker wie in Deutschland!</li>",
+        sosBox: "<strong>🆘 Notfall & Hilfe</strong><br>• Polizei: <strong>112</strong> | Feuerwehr & Notarzt: <strong>119</strong><br>• Korea Travel Helpline (EN/KO): <strong>1330</strong><br>• Braucht ihr Hilfe? Schreibt Kilian oder Soyeon jederzeit per WhatsApp / KakaoTalk!"
+      },
+      ko: {
+        backBtn: "청첩장으로 돌아가기",
+        heroTitle: "서울 & 한국 여행 가이드",
+        heroSub: "먼 길을 날아와 저희의 결혼식을 축하해 주시는 해외 하객분들을 위해 준비한 서울 여행 안내서입니다.",
+        navArrival: "✈️ 입국/공항",
+        navApps: "📱 필수앱/결제",
+        navStay: "🏨 숙소 추천",
+        navExplore: "🏯 서울 명소",
+        navFood: "🍜 추천 음식",
+        navTips: "💡 에티켓/SOS",
+        secArrivalTitle: "입국 및 공항 이동",
+        entryTitle: "입국 준비 & 유심(eSIM)",
+        entryList: "<li>출발 전 K-ETA 또는 전자입국신고서 대상 여부를 확인해 주세요 (독일/EU 국적자는 일반적으로 K-ETA 한시 면제 대상이나 출국 전 재확인 권장).</li><li><strong>데이터:</strong> 출국 전 온라인으로 한국 eSIM(Airalo, Holafly, KT/SKT 등)을 구매하거나 인천공항 도착 후 유심/와이파이 도시락을 수령하세요.</li>",
+        airportTitle: "인천공항(ICN) → 서울 시내 / 예식장",
+        airportList: "<li><strong>공항철도(AREX):</strong> 빠르고 경제적이며, 예식장(메이필드 호텔) 바로 옆인 <strong>김포공항역</strong>과 서울역에 정차합니다.</li><li><strong>공항 리무진 버스:</strong> 홍대, 명동, 강남 등 주요 호텔 지역으로 환승 없이 편하게 이동할 수 있습니다.</li><li><strong>택시:</strong> 우버(Uber) 또는 카카오 T 앱으로 안전하게 호출할 수 있습니다.</li>",
+        secAppsTitle: "한국 여행 필수 앱 & 결제",
+        mapWarning: "⚠️ <strong>중요 안내:</strong> 한국에서는 구글 지도(Google Maps)의 도보 및 자동차 길찾기가 원활하지 않습니다. 반드시 <strong>네이버 지도</strong> 또는 <strong>카카오맵</strong>을 설치해 주세요!",
+        appNaver: "도보, 지하철, 버스 길찾기에 가장 정확한 필수 지도 앱 (영문 지원).",
+        appTaxi: "기존에 쓰시던 우버(Uber) 앱으로 서울에서 바로 한국 택시를 호출할 수 있습니다.",
+        appPapago: "식당 메뉴판이나 안내문 번역 시 구글 번역기보다 훨씬 자연스럽습니다.",
+        appSubway: "오프라인에서도 볼 수 있는 깔끔한 서울 지하철 노선도 앱.",
+        moneyTitle: "카드, 현금 & 티머니(T-money)",
+        moneyList: "<li><strong>신용/체크카드:</strong> Visa, Mastercard는 소액 결제까지 거의 모든 곳에서 사용 가능합니다.</li><li><strong>티머니 교통카드:</strong> 편의점(CU, GS25, 세븐일레븐)에서 카드를 구매한 뒤 <strong>현금(원화)</strong>으로 충전하면 지하철, 버스, 택시를 모두 이용할 수 있습니다.</li>",
+        secStayTitle: "추천 숙소 지역",
+        stay1Title: "1. 메이필드 호텔 (예식장)",
+        stay1Desc: "김포공항에서 차량 5분 거리입니다. 오후 휴식 시간과 저녁 애프터 파티까지 가장 여유롭게 즐기실 수 있습니다.",
+        stay2Title: "2. 홍대 / 연남동",
+        stay2Desc: "카페, 맛집, 쇼핑 거리가 모여 있는 활기찬 지역으로, 공항철도(AREX)를 타면 예식장(김포공항역)까지 환승 없이 15분 만에 도착합니다.",
+        stay3Title: "3. 종로 / 을지로 / 명동",
+        stay3Desc: "고궁, 북촌 한옥마을, 광장시장 등 서울의 주요 관광지를 둘러보기에 가장 좋은 중심지입니다.",
+        secExploreTitle: "서울 추천 코스",
+        exp1Title: "경복궁 & 북촌 한옥마을",
+        exp1Desc: "서울의 대표적인 고궁과 수문장 교대식을 관람하고, 인근 북촌 한옥마을의 고즈넉한 골목을 산책해 보세요.",
+        exp2Title: "성수동 & 연남동",
+        exp2Desc: "개성 있는 카페와 디자이너 팝업 스토어가 모여 있는 가장 트렌디한 서울의 동네입니다.",
+        exp3Title: "남산 N서울타워 & 청계천",
+        exp3Desc: "케이블카를 타고 남산에 올라 서울의 야경을 감상한 뒤, 청계천 물길을 따라 저녁 산책을 즐겨보세요.",
+        secFoodTitle: "꼭 먹어봐야 할 K-Food",
+        foodList: "<li><strong>코리안 바비큐 (삼겹살 / 한우):</strong> 상추와 깻잎에 고기, 마늘, 쌈장을 곁들여 먹는 한국 대표 식사 문화입니다.</li><li><strong>치맥 (치킨 & 맥주):</strong> 바삭한 한국식 프라이드/양념치킨과 시원한 생맥주의 조합을 꼭 경험해 보세요.</li><li><strong>광장시장 길거리 음식:</strong> 빈대떡, 칼국수 등 활기찬 한국 전통 시장 분위기를 느낄 수 있습니다.</li><li><strong>비빔밥 & 사찰음식:</strong> 채식/비건 하객분들께 추천합니다. 인사동 인근에서 훌륭한 사찰음식점을 찾으실 수 있습니다.</li>",
+        secTipsTitle: "한국 기본 에티켓 & 긴급 연락처",
+        etiquetteList: "<li><strong>팁(Tip) 문화 없음:</strong> 한국은 식당, 택시, 호텔 어디에서도 별도의 팁을 주지 않습니다.</li><li><strong>테이블 호출벨:</strong> 식당 테이블 위 작은 버튼을 누르면 직원이 바로 옵니다.</li><li><strong>신발 벗기:</strong> 전통 식당이나 가정집 입구에 신발장이 있다면 신발을 벗고 들어가세요.</li><li><strong>전압:</strong> 220V (C/F 타입) — 독일/유럽에서 쓰시는 플러그 그대로 사용 가능합니다!</li>",
+        sosBox: "<strong>🆘 긴급 전화 및 도움</strong><br>• 경찰: <strong>112</strong> | 소방/응급실: <strong>119</strong><br>• 관광통역안내전화 (영/한): <strong>1330</strong><br>• 도움이 필요하시면 언제든 신랑·신부에게 카카오톡이나 WhatsApp으로 연락해 주세요!"
+      }
+    };
+
+    function getInitialLanguage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const langParam = urlParams.get('lang');
+      if (langParam && translations[langParam]) return langParam;
+
+      const userLang = navigator.language || navigator.userLanguage || '';
+      if (userLang.startsWith('de')) return 'de';
+      if (userLang.startsWith('ko')) return 'ko';
+      return 'en';
+    }
+
+    function setLanguage(lang) {
+      if (!translations[lang]) lang = 'en';
+
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('data-lang', lang);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`btn-${lang}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      // 청첩장으로 돌아가기 버튼에도 현재 언어 파라미터 유지
+      const backLink = document.getElementById('backLink');
+      if (backLink) {
+        backLink.href = `index.html?lang=${lang}`;
+      }
+
+      const currentUrl = new URL(window.location.href);
+      currentUrl.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', currentUrl.href);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(getInitialLanguage());
+    });
+  </script>
+</body>
+</html>
