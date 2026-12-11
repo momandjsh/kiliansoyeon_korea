@@ -452,42 +452,49 @@
       </div>
     </section>
 
-    <!-- 3. 숙소 추천 -->
+    <!-- 3. 숙소 추천 (Region 위주 + 유로 가격대) -->
     <section class="section" id="stay">
       <div class="section-header">
         <span class="section-icon">🏨</span>
-        <h2 class="section-title" data-i18n="secStayTitle">Where to Stay</h2>
+        <h2 class="section-title">
+          <span data-i18n="secStayTitle">Where to Stay</span>
+          <span style="font-size: 14px; font-family: 'Noto Sans KR', sans-serif; color: var(--text-muted); font-weight: 500; margin-left: 6px;">(€ ~ €€€€)</span>
+        </h2>
       </div>
 
+      <!-- 지역 1: 홍대 / 연남 -->
       <div class="info-card">
         <div class="card-title">
-          <span data-i18n="stay1Title">1. Mayfield Hotel (Wedding Venue)</span>
-          <span class="card-tag">Convenience</span>
+          <span data-i18n="stay1Title">1. Hongdae / Yeonnam-dong</span>
+          <span class="card-tag">€ ~ €€</span>
         </div>
-        <p class="card-text" data-i18n="stay1Desc">
-          Located 5 mins from Gimpo Airport. Staying here makes the wedding day super relaxed, especially with the afternoon break and after-party!
-        </p>
-        <a href="https://maps.app.goo.gl/rB1XFjP8S8x6Bf8j9" target="_blank" class="mini-link">📍 Google Maps</a>
+        <p class="card-text" data-i18n="stay1Desc"></p>
       </div>
 
+      <!-- 지역 2: 종로 / 명동 / 을지로 -->
       <div class="info-card">
         <div class="card-title">
-          <span data-i18n="stay2Title">2. Hongdae / Yeonnam-dong</span>
-          <span class="card-tag">Direct AREX Line</span>
+          <span data-i18n="stay2Title">2. Jongno / Myeongdong / Euljiro</span>
+          <span class="card-tag">€€ ~ €€€</span>
         </div>
-        <p class="card-text" data-i18n="stay2Desc">
-          Lively area full of cafes, restaurants, and shops. Direct 15-minute train ride on the AREX line to Gimpo Airport (the venue).
-        </p>
+        <p class="card-text" data-i18n="stay2Desc"></p>
       </div>
 
+      <!-- 지역 3: 강남 -->
       <div class="info-card">
         <div class="card-title">
-          <span data-i18n="stay3Title">3. Jongno / Euljiro / Myeongdong</span>
-          <span class="card-tag">Sightseeing</span>
+          <span data-i18n="stay3Title">3. Gangnam</span>
+          <span class="card-tag">€€ ~ €€€€</span>
         </div>
-        <p class="card-text" data-i18n="stay3Desc">
-          Best central base for visiting royal palaces, traditional villages, and historic markets.
-        </p>
+        <p class="card-text" data-i18n="stay3Desc"></p>
+      </div>
+
+      <!-- 추천 브랜드 & 모텔 주의 안내 -->
+      <div class="info-card" style="background: #fdf8f2;">
+        <div class="card-title">
+          <span data-i18n="stayTipTitle">Recommended Brands & Booking Tips</span>
+        </div>
+        <ul class="card-list" data-i18n="stayTipList"></ul>
       </div>
     </section>
 
@@ -592,14 +599,15 @@
         appPapago: "Much more accurate than Google Translate for Korean menus & signs.",
         appSubway: "Clean offline subway map & route planner for Seoul Metro.",
         moneyTitle: "Cards, Cash & T-money",
-        moneyList: "<li><strong>Credit/Debit Cards:</strong> Visa & Mastercard are accepted almost everywhere (even for small amounts).</li><li><strong>T-money Card:</strong> Buy this transit card at any convenience store (CU, GS25, 7-Eleven) and top it up with <strong>cash (KRW)</strong> to ride subways, buses, and taxis.</li>",
-        secStayTitle: "Where to Stay",
-        stay1Title: "1. Mayfield Hotel (Wedding Venue)",
-        stay1Desc: "Located 5 mins from Gimpo Airport. Staying here makes the wedding day super relaxed, especially with the afternoon break and after-party!",
-        stay2Title: "2. Hongdae / Yeonnam-dong",
-        stay2Desc: "Lively area full of cafes, restaurants, and shops. Direct 15-minute train ride on the AREX line to Gimpo Airport (the venue).",
-        stay3Title: "3. Jongno / Euljiro / Myeongdong",
-        stay3Desc: "Best central base for visiting royal palaces, traditional villages, and historic markets.",
+       secStayTitle: "Where to Stay",
+        stay1Title: "1. Hongdae / Yeonnam-dong",
+        stay1Desc: "Trendy, budget-friendly area packed with cafes, restaurants, and nightlife. Direct 15-minute train ride on the AREX line to Gimpo Airport (near the venue).",
+        stay2Title: "2. Jongno / Myeongdong / Euljiro",
+        stay2Desc: "Mid-range central hub—ideal for sightseeing royal palaces, Bukchon Hanok Village, and traditional markets.",
+        stay3Title: "3. Gangnam",
+        stay3Desc: "Modern upscale district with wide boulevards, luxury shopping, and high-end dining (note: ~50–60 mins to the venue).",
+        stayTipTitle: "Recommended Brands & Booking Tips",
+        stayTipList: "<li><strong>Reliable Hotel Brands:</strong> For clean, English-friendly stays, look for <strong>Shilla Stay</strong> (great mid-range value), <strong>Lotte Hotels / L7</strong>, or international chains like <strong>Marriott</strong>.</li><li><strong>Airbnb:</strong> Widely available and great for groups or longer stays.</li><li><strong>⚠️ Avoid 'Motels' (모텔):</strong> In Korea, places labeled \"Motel\" are typically short-stay love hotels rather than standard tourist accommodations—we recommend avoiding them.</li>",stay3Desc: "Best central base for visiting royal palaces, traditional villages, and historic markets.",
         secExploreTitle: "Explore Seoul",
         exp1Title: "Gyeongbokgung Palace & Bukchon",
         exp1Desc: "The grandest royal palace in Seoul. Watch the Royal Guard Changing Ceremony and stroll through nearby Bukchon Hanok Village.",
@@ -611,7 +619,7 @@
         foodList: "<li><strong>Korean BBQ (Samgyeopsal / Hanwoo):</strong> Grilled pork belly or premium Korean beef wrapped in fresh lettuce leaves with garlic & ssamjang.</li><li><strong>Chimaek (Chicken & Beer):</strong> Crispy Korean fried chicken paired with cold draft beer—a must-do evening experience!</li><li><strong>Gwangjang Market:</strong> Historic street food market famous for Bindaetteok (mung bean pancakes) and handmade knife-cut noodles.</li><li><strong>Bibimbap & Temple Food:</strong> Great options for vegetarian/vegan guests. Look for \"사찰음식\" (Temple Food) in Insadong.</li>",
         secTipsTitle: "Good to Know & SOS",
         etiquetteList: "<li><strong>No Tipping:</strong> Tipping is not expected or practiced in restaurants, taxis, or hotels in Korea.</li><li><strong>Table Bell:</strong> Many restaurants have a small button on the table—press it to call the staff!</li><li><strong>Shoes Off:</strong> If you see a raised floor or shoe rack at the entrance (traditional restaurants/homes), take off your shoes.</li><li><strong>Voltage:</strong> 220V (Type C/F plugs)—exact same plugs as in Germany/Europe!</li>",
-        sosBox: "<strong>🆘 Emergency & Help</strong><br>• Police: <strong>112</strong> | Fire & Ambulance: <strong>119</strong><br>• Korea Travel Helpline (EN/KO): <strong>1330</strong><br>• Need help? Message Kilian or Soyeon anytime on WhatsApp / KakaoTalk!"
+        sosBox: "<strong>🆘 Emergency & Help</strong><br>• Police: <strong>112</strong> | Fire & Ambulance: <strong>119</strong><br>• Korea Travel Helpline (EN/KO): <strong>1330</strong><br>• Need help? Message Kilian or Soyeon anytime on WhatsApp / KakaoTalk (Soyeon ID: momandjsh)!"
       },
       de: {
         backBtn: "Einladung",
@@ -636,15 +644,16 @@
         appPapago: "Deutlich genauer als Google Translate für koreanische Speisekarten & Schilder.",
         appSubway: "Übersichtlicher Offline-U-Bahn-Plan & Routenplaner für Seoul.",
         moneyTitle: "Kreditkarte, Bargeld & T-money",
-        moneyList: "<li><strong>Kreditkarten:</strong> Visa & Mastercard werden fast überall akzeptiert (auch für Kleinstbeträge).</li><li><strong>T-money Karte:</strong> Kauft diese Guthabenkarte in jedem Convenience Store (CU, GS25, 7-Eleven) und ladet sie mit <strong>Bargeld (KRW)</strong> auf, um U-Bahn, Bus und Taxi zu bezahlen.</li>",
-        secStayTitle: "Wo übernachten?",
-        stay1Title: "1. Mayfield Hotel (Hochzeitslocation)",
-        stay1Desc: "Nur 5 Min. vom Flughafen Gimpo entfernt. Ideal für einen entspannten Hochzeitstag – besonders praktisch wegen der Nachmittagspause und der After-Party!",
-        stay2Title: "2. Hongdae / Yeonnam-dong",
-        stay2Desc: "Lebendiges Viertel voller Cafés, Restaurants und Shops. Direkte 15-minütige Verbindung mit dem AREX-Zug zum Flughafen Gimpo (Location).",
-        stay3Title: "3. Jongno / Euljiro / Myeongdong",
-        stay3Desc: "Perfekter zentraler Ausgangspunkt für Königspaläste, traditionelle Hanok-Dörfer und historische Märkte.",
-        secExploreTitle: "Seoul entdecken",
+        moneyList: "<li><strong>ÖPNV-Karte (T-money):</strong> Für U-Bahnen, Busse und teilnehmende Taxis nutzt man die T-money-Karte. Umstiege innerhalb von <strong>30 Minuten sind kostenlos</strong> (bis zu <strong>4 Umstiege / insgesamt 5 Fahrten</strong>; nur bei langen Strecken über 10 km fällt ein kleiner Aufpreis an).</li><li><strong>Kauf & Aufladen:</strong> Physische Karten gibt es an U-Bahn-Stationen und in Convenience Stores (CU, GS25, 7-Eleven). Automaten an Stationen nehmen meist <strong>Bargeld (KRW)</strong>, während in manchen Convenience Stores auch Kartenzahlung möglich ist.</li><li><strong>Ausländische Nummer:</strong> Für eine physische T-money-Karte ist keine koreanische Telefonnummer nötig.</li>",secStayTitle: "Wo übernachten?",
+        secStayTitle: "Unterkünfte & Viertel",
+        stay1Title: "1. Hongdae / Yeonnam-dong",
+        stay1Desc: "Junges, preiswertes Viertel voller Cafés, Restaurants und Shops. Direkte 15-minütige Verbindung mit dem AREX-Zug zum Flughafen Gimpo (nahe der Hochzeitslocation).",
+        stay2Title: "2. Jongno / Myeongdong / Euljiro",
+        stay2Desc: "Zentraler Ausgangspunkt im mittleren Preissegment – ideal für Königspaläste, das Hanok-Dorf Bukchon und historische Märkte.",
+        stay3Title: "3. Gangnam",
+        stay3Desc: "Modernes, gehobenes Viertel mit breiten Boulevards, Shopping und erstklassigen Restaurants (Hinweis: ca. 50–60 Min. Fahrzeit zur Location).",
+        stayTipTitle: "Empfohlene Hotelmarken & Buchungstipps",
+        stayTipList: "<li><strong>Zuverlässige Hotelketten:</strong> Für saubere, englischsprachige Unterkünfte empfehlen wir <strong>Shilla Stay</strong> (super Preis-Leistung), <strong>Lotte Hotels / L7</strong> oder internationale Ketten wie <strong>Marriott</strong>.</li><li><strong>Airbnb:</strong> Weit verbreitet und ideal für Gruppen oder längere Aufenthalte.</li><li><strong>⚠️ 'Motels' (모텔) meiden:</strong> Unterkünfte mit der Bezeichnung „Motel“ sind in Korea in der Regel Stundenhotels (Love Hotels) und keine klassischen Reisehotels – bitte meidet diese bei der Buchung.</li>",secExploreTitle: "Seoul entdecken",
         exp1Title: "Gyeongbokgung-Palast & Bukchon",
         exp1Desc: "Der größte Königspalast Seouls. Schaut euch die Wachablösung an und schlendert durch das nahegelegene traditionelle Dorf Bukchon Hanok Village.",
         exp2Title: "Seongsu-dong & Yeonnam-dong",
@@ -655,7 +664,7 @@
         foodList: "<li><strong>Korean BBQ (Samgyeopsal / Hanwoo):</strong> Gegrillter Schweinebauch oder hochwertiges koreanisches Rindfleisch, eingewickelt in Salatblätter mit Knoblauch & Ssamjang.</li><li><strong>Chimaek (Chicken & Beer):</strong> Knuspriges Korean Fried Chicken mit kaltem Bier – ein absolutes Muss am Abend!</li><li><strong>Gwangjang-Markt:</strong> Historischer Streetfood-Markt, berühmt für Bindaetteok (Mungbohnen-Pfannkuchen) und handgemachte Nudelsuppe.</li><li><strong>Bibimbap & Tempelküche:</strong> Super Optionen für Vegetarier & Veganer. Sucht in Insadong nach \"사찰음식\" (Temple Food).</li>",
         secTipsTitle: "Gut zu wissen & SOS",
         etiquetteList: "<li><strong>Kein Trinkgeld:</strong> Trinkgeld ist in Korea in Restaurants, Taxis und Hotels unüblich.</li><li><strong>Tischklingel:</strong> In vielen Restaurants gibt es einen kleinen Knopf am Tisch – einfach drücken, um das Personal zu rufen!</li><li><strong>Schuhe ausziehen:</strong> Wenn am Eingang eines traditionellen Restaurants ein Schuhregal steht, bitte Schuhe ausziehen.</li><li><strong>Steckdosen:</strong> 220V (Typ C/F) – genau dieselben Stecker wie in Deutschland!</li>",
-        sosBox: "<strong>🆘 Notfall & Hilfe</strong><br>• Polizei: <strong>112</strong> | Feuerwehr & Notarzt: <strong>119</strong><br>• Korea Travel Helpline (EN/KO): <strong>1330</strong><br>• Braucht ihr Hilfe? Schreibt Kilian oder Soyeon jederzeit per WhatsApp / KakaoTalk!"
+        sosBox: "<strong>🆘 Notfall & Hilfe</strong><br>• Polizei: <strong>112</strong> | Feuerwehr & Notarzt: <strong>119</strong><br>• Korea Travel Helpline (EN/KO): <strong>1330</strong><br>• Braucht ihr Hilfe? Schreibt Kilian oder Soyeon jederzeit per WhatsApp / KakaoTalk (Soyeon ID: momandjsh)!"
       },
       ko: {
         backBtn: "청첩장으로 돌아가기",
@@ -680,15 +689,16 @@
         appPapago: "식당 메뉴판이나 안내문 번역 시 구글 번역기보다 훨씬 자연스럽습니다.",
         appSubway: "오프라인에서도 볼 수 있는 깔끔한 서울 지하철 노선도 앱.",
         moneyTitle: "카드, 현금 & 티머니(T-money)",
-        moneyList: "<li><strong>신용/체크카드:</strong> Visa, Mastercard는 소액 결제까지 거의 모든 곳에서 사용 가능합니다.</li><li><strong>티머니 교통카드:</strong> 편의점(CU, GS25, 세븐일레븐)에서 카드를 구매한 뒤 <strong>현금(원화)</strong>으로 충전하면 지하철, 버스, 택시를 모두 이용할 수 있습니다.</li>",
+        moneyList: "<li><strong>대중교통 카드 (티머니 / T-money):</strong> 지하철, 버스, 일부 택시에서 티머니 카드로 결제할 수 있으며, <strong>30분 이내 무료 환승</strong>이 적용됩니다 (기본 탑승 포함 <strong>총 5회 / 4회 환승</strong> 가능, 10km 초과 시 거리별 추가 요금 발생).</li><li><strong>구매 및 충전:</strong> 지하철역 충전기나 편의점(CU, GS25, 7-Eleven 등)에서 구매할 수 있습니다. 역 앞 충전기는 보통 <strong>현금(KRW)</strong> 위주이고 편의점에서는 카드 충전도 활용할 수 있습니다.</li><li><strong>외국인 전화번호:</strong> 한국 번호가 없어도 실물 카드를 구매해 이용할 수 있습니다.</li>",
         secStayTitle: "추천 숙소 지역",
-        stay1Title: "1. 메이필드 호텔 (예식장)",
-        stay1Desc: "김포공항에서 차량 5분 거리입니다. 오후 휴식 시간과 저녁 애프터 파티까지 가장 여유롭게 즐기실 수 있습니다.",
-        stay2Title: "2. 홍대 / 연남동",
-        stay2Desc: "카페, 맛집, 쇼핑 거리가 모여 있는 활기찬 지역으로, 공항철도(AREX)를 타면 예식장(김포공항역)까지 환승 없이 15분 만에 도착합니다.",
-        stay3Title: "3. 종로 / 을지로 / 명동",
-        stay3Desc: "고궁, 북촌 한옥마을, 광장시장 등 서울의 주요 관광지를 둘러보기에 가장 좋은 중심지입니다.",
-        secExploreTitle: "서울 추천 코스",
+        stay1Title: "1. 홍대 / 연남동",
+        stay1Desc: "비교적 합리적인 가격대의 숙소가 많고 카페, 맛집, 쇼핑 거리가 모여 있는 활기찬 지역입니다. 공항철도(AREX)를 타면 예식장 인근 김포공항역까지 환승 없이 15분 만에 도착합니다.",
+        stay2Title: "2. 종로 / 명동 / 을지로",
+        stay2Desc: "고궁, 북촌 한옥마을, 광장시장 등 서울의 주요 명소를 둘러보기 가장 좋은 중심지입니다.",
+        stay3Title: "3. 강남",
+        stay3Desc: "세련된 도심 분위기와 쇼핑, 미식을 즐기기 좋은 지역입니다 (예식장까지는 대중교통 약 50~60분 소요).",
+        stayTipTitle: "추천 호텔 브랜드 & 예약 팁",
+        stayTipList: "<li><strong>검증된 호텔 브랜드:</strong> 깔끔하고 외국어 소통이 원활한 <strong>신라스테이(Shilla Stay)</strong>, <strong>롯데호텔 / L7</strong>, 또는 <strong>메리어트(Marriott)</strong> 계열 호텔을 추천합니다.</li><li><strong>에어비앤비(Airbnb):</strong> 여럿이 함께 머물거나 장기 투숙할 때 좋은 선택지입니다.</li><li><strong>⚠️ '모텔(Motel)' 주의:</strong> 한국에서 '모텔'로 표기된 숙소는 일반 여행자용 숙소가 아닌 대실 위주의 숙박업소인 경우가 많으니 예약을 피하시는 것이 좋습니다.</li>",secExploreTitle: "서울 추천 코스",
         exp1Title: "경복궁 & 북촌 한옥마을",
         exp1Desc: "서울의 대표적인 고궁과 수문장 교대식을 관람하고, 인근 북촌 한옥마을의 고즈넉한 골목을 산책해 보세요.",
         exp2Title: "성수동 & 연남동",
